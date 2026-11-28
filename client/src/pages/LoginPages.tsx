@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom"
+import { PasswordInput } from "../components/PasswordInput"
 import {LoginPagesService} from "../services/Login.service"
 import "../styles/Loginpages.css"
 
@@ -25,23 +26,19 @@ export function LoginPages() {
 
                 <div className="login-field">
                     <label className="login-label" htmlFor="password">Password</label>
-                    <input
-                        className="login-input"
-                        type="password"
-                        name="password"
-                        placeholder="*********"
-                        id="password"
-                    />
+                    <PasswordInput inputClassName="login-input" />
                 </div>
 
                 <div className="block text-center">
                     <button 
                     className="login-button" 
-                    type={
-                        isSigningIn ? "button" : "submit"
-                    }>
+                    type="submit"
+                    disabled={isSigningIn}>
                         {isSigningIn ? (
-                            <p>Signing In</p>
+                            <>
+                                <span className="button-spinner" aria-hidden="true" />
+                                <p>Signing In</p>
+                            </>
                         ) : (
                             <p>Sign In</p>
                         )}

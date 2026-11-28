@@ -1,3 +1,5 @@
 @import "tailwindcss";
 @import "./styles/Loginpages.css";
 @import "./styles/Registerpages.css";
+@import "./styles/ButtonSpinner.css";
+@import "./styles/PasswordInput.css";

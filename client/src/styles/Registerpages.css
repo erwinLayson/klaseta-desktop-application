@@ -66,6 +66,10 @@
 }
 
 .register-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   width: 100%;
   border: 0;
   border-radius: 0.65rem;
@@ -79,15 +83,21 @@
   animation: register-field-enter 500ms 420ms ease-out both;
 }
 
-.register-button:hover {
+.register-button:hover:not(:disabled) {
   transform: translateY(-2px);
   filter: brightness(1.08);
   box-shadow: 0 8px 18px rgb(67 56 202 / 28%);
 }
 
-.register-button:active {
+.register-button:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: 0 3px 8px rgb(67 56 202 / 20%);
+}
+
+.register-button:disabled {
+  cursor: wait;
+  opacity: 0.85;
+  box-shadow: none;
 }
 
 .register-button:focus-visible {

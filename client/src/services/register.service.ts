@@ -1,0 +1,50 @@
+import { useState } from "react";
+import { api } from "../api/fetchData";
+
+type Teacher = {
+    firstname: string,
+    middlename: string,
+    lastname: string,
+    username: string,
+    password: string,
+    department: string
+};
+
+export function RegisterService() {
+    const [loading, setLoading] = useState<boolean>(false);
+
+    async function handleRegisterSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        const data = new FormData(event.currentTarget);
+        const registerData = {
+            firstname: data.get("firstname"),
+            middlename: data.get("middlename"),
+            lastname: data.get("lastname"),
+            username: data.get("username"),
+            password: data.get("password"),
+            department: data.get("department")
+        } as Teacher;
+
+        for(const [key, value] of Object.entries(registerData)) {
+            if (typeof value !== "string" || value.trim() === "") {
+                throw new Error(`Invalid ${key}`);
+            }
+        }
+
+        setLoading(true);
+        try {
+            const response = await api.post('auth/users/register', registerData)
+            console.log(response.data)
+        } catch (error) {
+            console.error(error)
+        }finally {
+            setLoading(false);
+        }
+    }
+
+    return {
+        handleRegisterSubmit,
+        loading
+    }
+}

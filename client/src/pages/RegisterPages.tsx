@@ -1,10 +1,21 @@
 import { NavLink } from "react-router-dom"
+import { PasswordInput } from "../components/PasswordInput"
 import "../styles/Registerpages.css"
 
+import {RegisterService} from "../services/register.service"
+
 export function RegisterPages() {
+    const {
+        handleRegisterSubmit,
+        loading: isRegiterOngoing
+    } = RegisterService()
+
     return(
         <div className="flex h-screen w-full justify-center items-center p-4">
-            <form className="grid gap-4 w-full max-w-2xl">
+            <form 
+                className="grid gap-4 w-full max-w-2xl"
+                onSubmit={handleRegisterSubmit}
+                >
                 <div className="register-header block text-center">
                     <h1>Sign Up</h1>
                 </div>
@@ -32,7 +43,7 @@ export function RegisterPages() {
 
                     <div className="register-field">
                         <label className="register-label" htmlFor="password">Password</label>
-                        <input className="register-input" type="text" name="password" id="password" placeholder="*********" />
+                        <PasswordInput inputClassName="register-input" />
                     </div>
 
                     <div className="register-field">
@@ -42,8 +53,15 @@ export function RegisterPages() {
                 </div>
 
                 <div className="block text-center">
-                    <button className="register-button" type="submit">
-                        <p>Sign up</p>
+                    <button className="register-button" type="submit" disabled={isRegiterOngoing}>
+                        {isRegiterOngoing ? (
+                            <>
+                                <span className="button-spinner" aria-hidden="true" />
+                                <p>Signing Up</p>
+                            </>
+                        ) : (
+                            <p>Sign up</p>
+                        )}
                     </button>
                 </div>
 

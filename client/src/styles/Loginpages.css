@@ -68,6 +68,10 @@
 }
 
 .login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   width: 100%;
   border: 0;
   border-radius: 0.65rem;
@@ -81,15 +85,21 @@
   animation: login-field-enter 500ms 240ms ease-out both;
 }
 
-.login-button:hover {
+.login-button:hover:not(:disabled) {
   transform: translateY(-2px);
   filter: brightness(1.08);
   box-shadow: 0 8px 18px rgb(67 56 202 / 28%);
 }
 
-.login-button:active {
+.login-button:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: 0 3px 8px rgb(67 56 202 / 20%);
+}
+
+.login-button:disabled {
+  cursor: wait;
+  opacity: 0.85;
+  box-shadow: none;
 }
 
 .login-button:focus-visible {
