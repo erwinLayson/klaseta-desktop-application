@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../api/fetchData";
 import { useUser } from "../hooks/useUser";
+import { useNavigate } from "react-router-dom";
 
 type LoginCredentials = {
     email: string;
@@ -8,6 +9,7 @@ type LoginCredentials = {
 }
 
 export function LoginPagesService() {
+    const navigate = useNavigate();
     const [loading, setLoading] = useState<boolean>(false);
     const {setUser} = useUser();
 
@@ -31,11 +33,9 @@ export function LoginPagesService() {
         setLoading(true);
         try {
             const response = await api.post('auth/users/login', credential)
-            console.log(response.data.payload)
             setUser(response.data.payload ?? null);
+            navigate("/dashboard")
             form.reset()
-        }catch(err) {
-            throw err
         } finally {
             setLoading(false);
         }
