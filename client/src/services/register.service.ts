@@ -7,7 +7,7 @@ type Teacher = {
     lastname: string,
     username: string,
     password: string,
-    department: string
+    department?: string
 };
 
 export function RegisterService() {
@@ -23,7 +23,9 @@ export function RegisterService() {
             lastname: data.get("lastname"),
             username: data.get("username"),
             password: data.get("password"),
-            department: data.get("department")
+            ...(data.get("department") ? {
+                department: data.get("department")
+            } : {})
         } as Teacher;
 
         for(const [key, value] of Object.entries(registerData)) {
