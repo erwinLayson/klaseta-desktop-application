@@ -4,8 +4,11 @@ import httpErrors from "../types/http-error.js";
 import bcrypt from "bcrypt";
 
 import type { User } from "../types/user.types.js";
+import type { Teacher } from "../types/teacher.types.js";
 
 import { normalizeString } from "../helper/normalizeString.js";
+
+import TeacherService from "./teachers.service.js"
 
 class AuthService {  
     /**
@@ -52,6 +55,17 @@ class AuthService {
         }
     }
 
+    // Register method
+    async registerUser(registerPayload: Teacher) {
+        this.validatePayload(registerPayload);
+
+        try {
+            const result = await TeacherService.create(registerPayload);      
+            return result;
+        } catch (error) {
+            throw error;
+        }
+    }
 }
 
 const authService = new AuthService();

@@ -37,6 +37,11 @@ export function RegisterPages() {
                     </div>
 
                     <div className="register-field">
+                        <label className="register-label" htmlFor="email">Email</label>
+                        <input className="register-input" type="email" name="email" id="email" placeholder="email" />
+                    </div>
+
+                    <div className="register-field">
                         <label className="register-label" htmlFor="username">username</label>
                         <input className="register-input" type="text" name="username" id="username" placeholder="username" />
                     </div>

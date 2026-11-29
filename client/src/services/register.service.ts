@@ -6,6 +6,7 @@ type Teacher = {
     middlename: string,
     lastname: string,
     username: string,
+    email: string,
     password: string,
     department?: string
 };
@@ -16,12 +17,14 @@ export function RegisterService() {
     async function handleRegisterSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        const data = new FormData(event.currentTarget);
+        const form = event.currentTarget;
+        const data = new FormData(form);
         const registerData = {
             firstname: data.get("firstname"),
             middlename: data.get("middlename"),
             lastname: data.get("lastname"),
             username: data.get("username"),
+            email: data.get("email"),
             password: data.get("password"),
             ...(data.get("department") ? {
                 department: data.get("department")
@@ -38,6 +41,8 @@ export function RegisterService() {
         try {
             const response = await api.post('auth/users/register', registerData)
             console.log(response.data)
+            
+            form.reset();
         } catch (error) {
             console.error(error)
         }finally {

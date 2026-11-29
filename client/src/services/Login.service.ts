@@ -12,7 +12,8 @@ export function LoginPagesService() {
     async function handleLoginSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        const data = new FormData(event.currentTarget);
+        const form = event.currentTarget
+        const data = new FormData(form);
 
         const credential = {
             email: data.get("email"),
@@ -29,6 +30,7 @@ export function LoginPagesService() {
         try {
             const response = await api.post('auth/users/login', credential)
             console.log(response.data)
+            form.reset()
         }catch(err) {
             throw err
         } finally {

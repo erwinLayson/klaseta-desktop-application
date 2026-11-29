@@ -100,18 +100,18 @@ class UsersService {
         return user;
     }
 
-    async findByEmail(email: string): Promise<PublicUser> {
+    async findByEmail(email: string): Promise<PublicUser | null> {
         const user = await this.withModel((users) => users.findByEmail(email));
         if (!user) {
-            throw new HttpError(404, "User not found");
+            return null;
         }
         return user;
     }
 
-    async findByUsername(username: string): Promise<PublicUser> {
+    async findByUsername(username: string): Promise<PublicUser | null> {
         const user = await this.withModel((users) => users.findByUsername(username));
         if (!user) {
-            throw new HttpError(404, "User not found");
+            return null;
         }
         return user;
     }

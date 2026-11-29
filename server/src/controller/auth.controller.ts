@@ -1,18 +1,18 @@
 import type { Request, Response, NextFunction } from "express";
 import authService from "../service/auth.service.js";
 import type { User } from "../types/user.types.js";
+import type{ Teacher } from "../types/teacher.types.js";
 
 import jwt from "jsonwebtoken";
 import isValidEnv from "../helper/isValidEnv.js";
 
 
-function validateUserPayload(payload: Omit<User, "id" | "role" | "username">): void {
+function validatePayload<T extends object>(payload: T): void {
     if (!payload || typeof payload !== "object") {
         throw new Error("Invalid payload");
     }
 
     for (const [key, value] of Object.entries(payload)) {
-        console.log("Validating", key, "with value:", value);
         if (typeof value !== "string" || value.trim() === "") {
             throw new Error(`Invalid ${key}`);
         }
@@ -23,7 +23,7 @@ function validateUserPayload(payload: Omit<User, "id" | "role" | "username">): v
 export const authLogin = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
         const { email, password } = req.body as Omit<User, "id" | "role" | "username">;        
-        validateUserPayload({ email, password });
+        validatePayload({ email, password });
 
         const user = await authService.authLogin(
             {
@@ -52,7 +52,7 @@ export const authLogin = async (req: Request, res: Response, next: NextFunction)
             sameSite: isValidEnv("NODE_ENV") === "production" ? "none" : "lax"
         })
 
-        res.status(200).json(user);
+        res.status(200).json({message: "Login successful", payload: user});
     } catch (error) {
         next(error);
     }
@@ -61,11 +61,37 @@ export const authLogin = async (req: Request, res: Response, next: NextFunction)
 /** GET /me - Responds with the authenticated user attached by verifyToken. */
 export const authMe = (req: Request, res: Response, next: NextFunction): void => {
     try {
-        res.status(200).json(req.user);
+        res.status(200).json({message: "User data retrieved successfully", payload: req.user});
     } catch (error) {
         next(error);
     }
 }
+
+// POST / Register - create new user and teacher
+export const authRegister = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const { firstname, middlename, lastname, username, email, password, department } = req.body;
+
+        const registerPayload = {
+            firstname,
+            middlename,
+            lastname,
+            username,
+            email,
+            password,
+            ...(department ? { department } : {})
+        } as Teacher;
+
+        validatePayload<Teacher>(registerPayload);
+
+        const result = await authService.registerUser(registerPayload);
+
+        res.status(201).json({ message: "User registered successfully", payload: result });
+    }catch (error) {
+        next(error);
+    }
+}
+
 
 /** POST /logout - Clears the login session cookie. */
 export const authLogout = (_req: Request, res: Response, next: NextFunction): void => {
