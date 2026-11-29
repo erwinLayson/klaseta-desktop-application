@@ -16,28 +16,28 @@ import { SettingsPages } from "./pages/dashboard/SettingsPages"
 
 export default function App() {
   return(
-    <Router>
-      <Routes>
-        <Route path='/' element={
-          <div>
-            Hello Worlds
-          </div>
-        }/>
+      <Router>
+        <Routes>
+          <Route path='/' element={
+            <div>
+              Hello Worlds
+            </div>
+          }/>
 
-        <Route path='login' element={
-          <LoginPages/>
-        }/>
-        <Route path='register' element={
-          <RegisterPages/>
-        }/>
+          <Route path='login' element={
+            <LoginPages/>
+          }/>
+          <Route path='register' element={
+            <RegisterPages/>
+          }/>
 
-        <Route path='dashboard' element={<DashboardLayout/>}>
-          <Route index element={<DashboardPages/>}/>
-          <Route path='classes' element={<ClassesHistoryPages/>}/>
-          <Route path='history' element={<ClassesHistoryPages/>}/>
-          <Route path='settings' element={<SettingsPages/>}/>
-        </Route>
-      </Routes>
-    </Router>
+          <Route path='dashboard' element={<DashboardLayout/>}>
+            <Route index element={<DashboardPages/>}/>
+            <Route path='classes' element={<ClassesHistoryPages/>}/>
+            <Route path='history' element={<ClassesHistoryPages/>}/>
+            <Route path='settings' element={<SettingsPages/>}/>
+          </Route>
+        </Routes>
+      </Router>
   )
 }

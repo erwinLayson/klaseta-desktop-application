@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "../api/fetchData";
+import { useUser } from "../hooks/useUser";
 
 type LoginCredentials = {
     email: string;
@@ -8,6 +9,7 @@ type LoginCredentials = {
 
 export function LoginPagesService() {
     const [loading, setLoading] = useState<boolean>(false);
+    const {setUser} = useUser();
 
     async function handleLoginSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -29,7 +31,8 @@ export function LoginPagesService() {
         setLoading(true);
         try {
             const response = await api.post('auth/users/login', credential)
-            console.log(response.data)
+            console.log(response.data.payload)
+            setUser(response.data.payload ?? null);
             form.reset()
         }catch(err) {
             throw err
