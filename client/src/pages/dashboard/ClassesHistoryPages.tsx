@@ -1,9 +1,18 @@
 import { useState } from "react";
 import { Modal } from "../../components/Modal";
-
+import { ClassroomService } from "../../services/classroom.service";
+import "../../styles/ButtonSpinner.css";
 
 export function ClassesHistoryPages() {
     const [isModalOpen, setIsModalOpen] = useState(false)
+    const {
+        handleCreateClassroomSubmit,
+        loading: isCreatingClassroom
+    } = ClassroomService(() => setIsModalOpen(false))
+
+    function closeModal() {
+        setIsModalOpen(false)
+    }
 
     return (
         <div className="dashboard-page">
@@ -33,47 +42,70 @@ export function ClassesHistoryPages() {
 
             <Modal
                 isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
+                onClose={closeModal}
                 title="Create Classroom"
+                description="Fill in the classroom details to get started."
                 size="md"
                 footer={
                     <div className="flex items-center gap-2.5">
                         <button
                             type="button"
                             className="btn btn-secondary"
-                            onClick={() => setIsModalOpen(false)}
+                            onClick={closeModal}
                         >
                             Cancel
                         </button>
-                        <button type="button" className="btn btn-primary">
-                            Create Classroom
+                        <button
+                            type="submit"
+                            form="create-classroom-form"
+                            className="btn btn-primary"
+                            disabled={isCreatingClassroom}
+                        >
+                            {isCreatingClassroom ? (
+                                <>
+                                    <span className="button-spinner" aria-hidden="true" />
+                                    <span>Creating...</span>
+                                </>
+                            ) : (
+                                <span>Create Classroom</span>
+                            )}
                         </button>
                     </div>
                 }
             >
-                <div>
-                    <label htmlFor="name">Class Name</label>
-                    <input type="text" name="name" placeholder="class name" id="name" required/>
-                </div>
+                <form
+                    id="create-classroom-form"
+                    className="modal-form"
+                    onSubmit={handleCreateClassroomSubmit}
+                >
+                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        <div className="modal-form-field">
+                            <label className="modal-form-label" htmlFor="name">Class Name</label>
+                            <input className="modal-form-control" type="text" name="name" id="name" placeholder="Class name" required />
+                        </div>
 
-                <div>
-                    <label htmlFor="code">Code</label>
-                    <input type="text" name="code" placeholder="class code" id="code" required/>
-                </div>
-                <div>
-                    <label htmlFor="section">Class Section</label>
-                    <input type="text" name="section" placeholder="class section" id="section" required/>
-                </div>
-                <div>
-                    <label htmlFor="gradeLevel">Grade Level</label>
-                    <input type="text" name="gradeLevel" placeholder="class gradeLevel" id="gradeLevel" required/>
-                </div>
-                <div>
-                    <label htmlFor="description">Description</label>
-                    <textarea name="description" placeholder=" escription" id="description" required/>
-                </div>
+                        <div className="modal-form-field">
+                            <label className="modal-form-label" htmlFor="code">Class Code</label>
+                            <input className="modal-form-control" type="text" name="code" id="code" placeholder="Class code" spellCheck={false} required />
+                        </div>
+
+                        <div className="modal-form-field">
+                            <label className="modal-form-label" htmlFor="section">Class Section</label>
+                            <input className="modal-form-control" type="text" name="section" id="section" placeholder="Class section" required />
+                        </div>
+
+                        <div className="modal-form-field">
+                            <label className="modal-form-label" htmlFor="gradeLevel">Grade Level</label>
+                            <input className="modal-form-control" type="text" name="gradeLevel" id="gradeLevel" placeholder="Grade level" required />
+                        </div>
+
+                        <div className="modal-form-field sm:col-span-2">
+                            <label className="modal-form-label" htmlFor="description">Description</label>
+                            <textarea className="modal-form-control modal-form-control--textarea" name="description" placeholder="Description" id="description" required />
+                        </div>
+                    </div>
+                </form>
             </Modal>
-
         </div>
     );
 }
