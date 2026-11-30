@@ -51,7 +51,27 @@ export function ClassesHistoryPages() {
                     </div>
                 }
             >
-                <p>Hello World</p>
+                <div>
+                    <label htmlFor="name">Class Name</label>
+                    <input type="text" name="name" placeholder="class name" id="name" required/>
+                </div>
+
+                <div>
+                    <label htmlFor="code">Code</label>
+                    <input type="text" name="code" placeholder="class code" id="code" required/>
+                </div>
+                <div>
+                    <label htmlFor="section">Class Section</label>
+                    <input type="text" name="section" placeholder="class section" id="section" required/>
+                </div>
+                <div>
+                    <label htmlFor="gradeLevel">Grade Level</label>
+                    <input type="text" name="gradeLevel" placeholder="class gradeLevel" id="gradeLevel" required/>
+                </div>
+                <div>
+                    <label htmlFor="description">Description</label>
+                    <textarea name="description" placeholder=" escription" id="description" required/>
+                </div>
             </Modal>
 
         </div>
