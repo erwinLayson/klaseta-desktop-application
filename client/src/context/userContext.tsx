@@ -22,7 +22,7 @@ type Provider = {
 
 export function UserProvider({children} : Provider) {
     const [user, setUser] = useState<User | null>(null)
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(true)
 
     const fetchUser = async () => {
         setLoading(true);
@@ -30,6 +30,8 @@ export function UserProvider({children} : Provider) {
             const response = await api.get('auth/users/me');
             const data = response.data;
             setUser(data.payload ?? null);
+        }catch(error) {
+            setUser(null)
         }finally {
             setLoading(false)
         }
