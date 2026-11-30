@@ -4,8 +4,8 @@ import HttpError from "../../utils/http-error.js";
 import RequestError from "../../utils/request-error.js";
 import ServerError from "../../utils/server-error.js";
 import type { Classroom, ClassroomUpdate, PublicClassroom } from "./classrooms.stypes.js";
-import Classrooms from "../classroom/classrooms.model.js";
-import Teachers from "../teachers/teachers.model.js";
+import Classrooms from "./classrooms.model.js";
+import TeacherService from "../teachers/teachers.service.js";
 import { isNonEmptyString } from "../../helper/isNonEmptyString.js";
 
 /** Business logic for classrooms: validation, code uniqueness, and teacher link checks. */
@@ -17,10 +17,10 @@ class ClassroomsService {
      * Runs a callback with Classrooms and Teachers models on one connection, then releases it.
      * @param callback - Work to perform with the models.
      */
-    private async withModels<T>(callback: (classrooms: Classrooms, teachers: Teachers) => Promise<T>): Promise<T> {
+    private async withModels<T>(callback: (classrooms: Classrooms) => Promise<T>): Promise<T> {
         const connection = await this.dbPool.getConnection();
         try {
-            return await callback(new Classrooms(connection), new Teachers(connection));
+            return await callback(new Classrooms(connection));
         } finally {
             connection.release();
         }
@@ -85,11 +85,11 @@ class ClassroomsService {
     async create(classroom: Classroom): Promise<PublicClassroom> {
         this.validateCreate(classroom);
 
-        return this.withModels(async (classrooms, teachers) => {
+        return this.withModels(async (classrooms) => {
             if (isNonEmptyString(classroom.code) && (await classrooms.findByCode(classroom.code))) {
                 throw new HttpError(409, "A classroom with this code already exists");
             }
-            if (classroom.teacherId != null && !(await teachers.findById(classroom.teacherId))) {
+            if (classroom.teacherId != null && !(await TeacherService.findById(classroom.teacherId))) {
                 throw new HttpError(404, "Teacher not found");
             }
 
@@ -149,7 +149,7 @@ class ClassroomsService {
         this.validateId(id);
         this.validateUpdate(changes);
 
-        return this.withModels(async (classrooms, teachers) => {
+        return this.withModels(async (classrooms) => {
             const existing = await classrooms.findById(id);
             if (!existing) {
                 throw new HttpError(404, "Classroom not found");
@@ -163,7 +163,7 @@ class ClassroomsService {
             }
 
             if (changes.teacherId != null && changes.teacherId !== existing.teacherId) {
-                if (!(await teachers.findById(changes.teacherId))) {
+                if (!(await TeacherService.findById(changes.teacherId))) {
                     throw new HttpError(404, "Teacher not found");
                 }
             }
