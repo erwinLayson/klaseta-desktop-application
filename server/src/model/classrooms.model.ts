@@ -28,16 +28,16 @@ const toPublicClassroom = (row: ClassroomRowPacket): PublicClassroom => ({
     semester: row.semester,
 });
 
-const allowUpdateFields = [
-    "name",
-    "code",
-    "section",
-    "grade_level",
-    "description",
-    "teacher_id",
-    "academic_year",
-    "semester",
-];
+const updateColumnMap: Record<keyof ClassroomUpdate, string> = {
+    name: "name",
+    code: "code",
+    section: "section",
+    gradeLevel: "grade_level",
+    description: "description",
+    teacherId: "teacher_id",
+    academicYear: "academic_year",
+    semester: "semester",
+};
 
 /** Data-access layer for the `classrooms` table; each instance works on one pooled connection. */
 class Classrooms {
@@ -145,8 +145,9 @@ class Classrooms {
             const values: (number | string | null)[] = [];
 
             for (const [key, value] of Object.entries(changes)) {
-                if (allowUpdateFields.includes(key)) {
-                    sets.push(`${key} = ?`);
+                const column = updateColumnMap[key as keyof ClassroomUpdate];
+                if (column && value !== undefined) {
+                    sets.push(`${column} = ?`);
                     values.push(value);
                 }
             }
