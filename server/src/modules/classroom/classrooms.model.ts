@@ -5,8 +5,6 @@ import ServerError from "../../utils/server-error.js";
 /** Raw `classrooms` row shape as returned by MySQL, using snake_case columns. */
 type ClassroomRowPacket = RowDataPacket & {
     id: number;
-    name: string;
-    code: string | null;
     section: string | null;
     grade_level: string | null;
     description: string | null;
@@ -18,8 +16,6 @@ type ClassroomRowPacket = RowDataPacket & {
 /** Maps a raw database row to the camelCase `PublicClassroom` shape. */
 const toPublicClassroom = (row: ClassroomRowPacket): PublicClassroom => ({
     id: row.id,
-    name: row.name,
-    code: row.code,
     section: row.section,
     gradeLevel: row.grade_level,
     description: row.description,
@@ -29,8 +25,6 @@ const toPublicClassroom = (row: ClassroomRowPacket): PublicClassroom => ({
 });
 
 const updateColumnMap: Record<keyof ClassroomUpdate, string> = {
-    name: "name",
-    code: "code",
     section: "section",
     gradeLevel: "grade_level",
     description: "description",
@@ -51,14 +45,12 @@ class Classrooms {
      */
     async createClassroom(classroom: Classroom): Promise<number> {
         try {
-            const { name, code, section, gradeLevel, description, teacherId, academicYear, semester } = classroom;
+            const { section, gradeLevel, description, teacherId, academicYear, semester } = classroom;
             const query = `
-                INSERT INTO classrooms (name, code, section, grade_level, description, teacher_id, academic_year, semester)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO classrooms (section, grade_level, description, teacher_id, academic_year, semester)
+                VALUES (?, ?, ?, ?, ?, ?)
             `;
             const values = [
-                name,
-                code ?? null,
                 section ?? null,
                 gradeLevel ?? null,
                 description ?? null,
@@ -77,7 +69,7 @@ class Classrooms {
     async findAll(): Promise<PublicClassroom[]> {
         try {
             const [rows] = await this.connection.execute<ClassroomRowPacket[]>(
-                `SELECT id, name, code, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms ORDER BY id`
+                `SELECT id, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms ORDER BY id`
             );
             return rows.map(toPublicClassroom);
         } catch (err: any) {
@@ -92,7 +84,7 @@ class Classrooms {
     async findById(id: number): Promise<PublicClassroom | null> {
         try {
             const [rows] = await this.connection.execute<ClassroomRowPacket[]>(
-                `SELECT id, name, code, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms WHERE id = ?`,
+                `SELECT id, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms WHERE id = ?`,
                 [id]
             );
             const row = rows[0];
@@ -106,11 +98,11 @@ class Classrooms {
      * Finds a classroom by unique code.
      * @returns The classroom, or `null` when not found.
      */
-    async findByCode(code: string): Promise<PublicClassroom | null> {
+    async findBySection(section: string): Promise<PublicClassroom | null> {
         try {
             const [rows] = await this.connection.execute<ClassroomRowPacket[]>(
-                `SELECT id, name, code, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms WHERE code = ?`,
-                [code]
+                `SELECT id, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms WHERE section = ?`,
+                [section]
             );
             const row = rows[0];
             return row ? toPublicClassroom(row) : null;
@@ -126,7 +118,7 @@ class Classrooms {
     async findByTeacherId(teacherId: number): Promise<PublicClassroom[]> {
         try {
             const [rows] = await this.connection.execute<ClassroomRowPacket[]>(
-                `SELECT id, name, code, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms WHERE teacher_id = ? ORDER BY id`,
+                `SELECT id, section, grade_level, description, teacher_id, academic_year, semester FROM classrooms WHERE teacher_id = ? ORDER BY id`,
                 [teacherId]
             );
             return rows.map(toPublicClassroom);

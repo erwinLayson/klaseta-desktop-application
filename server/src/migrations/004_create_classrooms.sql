@@ -1,7 +1,5 @@
 CREATE TABLE IF NOT EXISTS classrooms (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    code VARCHAR(50) UNIQUE,
     section VARCHAR(100),
     grade_level VARCHAR(50),
     description TEXT,
@@ -12,7 +10,7 @@ CREATE TABLE IF NOT EXISTS classrooms (
     updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
 
     CONSTRAINT unique_class_teacher_year_semester 
-    UNIQUE (code, teacher_id, academic_year, semester),
+    UNIQUE (teacher_id, academic_year, grade_level, section),
 
     CONSTRAINT fk_classrooms_teacher_id 
     FOREIGN KEY (teacher_id) REFERENCES teachers (id) 
