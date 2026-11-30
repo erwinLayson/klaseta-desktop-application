@@ -1,0 +1,236 @@
+.classroom-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.classroom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.classroom-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  background-color: var(--color-surface);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.classroom-card:hover:not(.classroom-card--skeleton) {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
+  box-shadow: 0 8px 20px rgb(24 59 50 / 8%);
+}
+
+.classroom-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.classroom-card-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.6rem;
+  background-color: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+.classroom-card-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.classroom-card-heading {
+  flex: 1 1 auto;
+}
+
+.classroom-card-title {
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.classroom-card-subtitle {
+  margin-top: 0.15rem;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.classroom-card-details {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.classroom-card-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.classroom-card-detail:last-child {
+  border-bottom: 0;
+}
+
+.classroom-card-detail dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.classroom-card-detail dt svg {
+  flex: 0 0 auto;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--color-secondary);
+}
+
+.classroom-card-detail dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.classroom-card-description {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.55rem;
+  background-color: var(--color-surface-muted);
+}
+
+.classroom-card-description span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.classroom-card-description p {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.classroom-card--skeleton {
+  gap: 0.85rem;
+  pointer-events: none;
+}
+
+.skeleton {
+  height: 0.85rem;
+  border-radius: 0.45rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-muted) 25%,
+    var(--color-surface-hover) 50%,
+    var(--color-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.skeleton--header {
+  width: 65%;
+  height: 2.2rem;
+}
+
+.skeleton--line {
+  width: 100%;
+}
+
+.skeleton--short {
+  width: 55%;
+}
+
+.classroom-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 2.25rem 1rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.classroom-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.35rem;
+  border-radius: 9999px;
+  background-color: var(--color-surface-muted);
+  color: var(--color-secondary);
+}
+
+.classroom-empty-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.classroom-empty-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.classroom-empty-text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classroom-card,
+  .skeleton {
+    animation: none;
+    transition: none;
+  }
+
+  .classroom-card:hover {
+    transform: none;
+  }
+}

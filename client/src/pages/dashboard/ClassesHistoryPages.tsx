@@ -1,18 +1,95 @@
 import { useState } from "react";
+import {
+    FiBookOpen,
+    FiCalendar,
+    FiHash,
+    FiInbox,
+    FiLayers,
+    FiUser
+} from "react-icons/fi";
 import { Modal } from "../../components/Modal";
-import { ClassroomService } from "../../services/classroom/create.classroom";
 import "../../styles/ButtonSpinner.css";
+import "../../styles/ClassroomCard.css";
+
+import { ClassroomService, ClassroomList } from "../../services/classroom";
+import type { ClassroomRecord } from "../../types/classroom.types";
+
+function displayValue(value: string | number | null | undefined) {
+    if (value === null || value === undefined) return "—";
+    const text = String(value).trim();
+    return text === "" ? "—" : text;
+}
+
+function ClassroomCard({ classroom }: { classroom: ClassroomRecord }) {
+    return (
+        <article className="classroom-card">
+            <div className="classroom-card-header">
+                <span className="classroom-card-icon" aria-hidden="true">
+                    <FiBookOpen />
+                </span>
+                <div className="classroom-card-heading min-w-0">
+                    <h3 className="classroom-card-title">
+                        {displayValue(classroom.section)}
+                    </h3>
+                    <p className="classroom-card-subtitle">Classroom #{classroom.id}</p>
+                </div>
+            </div>
+
+            <dl className="classroom-card-details">
+                <div className="classroom-card-detail">
+                    <dt><FiLayers aria-hidden="true" /> Section</dt>
+                    <dd>{displayValue(classroom.section)}</dd>
+                </div>
+                <div className="classroom-card-detail">
+                    <dt><FiHash aria-hidden="true" /> Grade Level</dt>
+                    <dd>{displayValue(classroom.gradeLevel)}</dd>
+                </div>
+                <div className="classroom-card-detail">
+                    <dt><FiCalendar aria-hidden="true" /> Academic Year</dt>
+                    <dd>{displayValue(classroom.academicYear)}</dd>
+                </div>
+                <div className="classroom-card-detail">
+                    <dt><FiCalendar aria-hidden="true" /> Semester</dt>
+                    <dd>{displayValue(classroom.semester)}</dd>
+                </div>
+                <div className="classroom-card-detail">
+                    <dt><FiUser aria-hidden="true" /> Teacher</dt>
+                    <dd>{displayValue(classroom.teacherId)}</dd>
+                </div>
+            </dl>
+
+            {classroom.description && (
+                <div className="classroom-card-description">
+                    <span>Description</span>
+                    <p>{classroom.description}</p>
+                </div>
+            )}
+        </article>
+    );
+}
 
 export function ClassesHistoryPages() {
     const [isModalOpen, setIsModalOpen] = useState(false)
+
+    // Classroom List Properties
     const {
-        handleCreateClassroomSubmit,
-        loading: isCreatingClassroom
-    } = ClassroomService(() => setIsModalOpen(false))
+        classrooms: classroomList,
+        loading: isClassroomListLoading,
+        fetchClassroomsList: ReFetchClassroomList
+    } = ClassroomList();
 
     function closeModal() {
         setIsModalOpen(false)
     }
+
+    // Create Classroom properties
+    const {
+        handleCreateClassroomSubmit,
+        loading: isCreatingClassroom
+    } = ClassroomService(() => {
+        closeModal()
+        ReFetchClassroomList()
+    })
 
     return (
         <div className="dashboard-page">
@@ -26,20 +103,53 @@ export function ClassesHistoryPages() {
             </div>
 
             <div className="dashboard-card">
-                <h2 className="dashboard-card-title">Classroom Records</h2>
-                <p className="dashboard-card-muted mt-1">
-                    Your assigned classrooms and session history will appear here.
-                </p>
+                <div className="classroom-section-header">
+                    <div>
+                        <h2 className="dashboard-card-title">Classroom Records</h2>
+                        <p className="dashboard-card-muted mt-1">
+                            Your assigned classrooms and session history will appear here.
+                        </p>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                        <button
+                            type="button"
+                            className="btn btn-primary"
+                            onClick={() => setIsModalOpen(prev => !prev)}
+                        >
+                            + Create Classroom
+                        </button>
+                    </div>
+                </div>
 
-                <button
-                    type="button"
-                    className="btn btn-primary mt-4"
-                    onClick={() => setIsModalOpen(prev => !prev)}
-                >
-                    + Create Classroom
-                </button>
+                {isClassroomListLoading ? (
+                    <div className="classroom-grid" aria-busy="true" aria-label="Loading classrooms">
+                        {[0, 1, 2].map(index => (
+                            <div key={index} className="classroom-card classroom-card--skeleton" aria-hidden="true">
+                                <div className="skeleton skeleton--header" />
+                                <div className="skeleton skeleton--line" />
+                                <div className="skeleton skeleton--line" />
+                                <div className="skeleton skeleton--line skeleton--short" />
+                            </div>
+                        ))}
+                    </div>
+                ) : classroomList.length > 0 ? (
+                    <div className="classroom-grid">
+                        {classroomList.map(classroom => (
+                            <ClassroomCard key={classroom.id} classroom={classroom} />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="classroom-empty">
+                        <span className="classroom-empty-icon" aria-hidden="true"><FiInbox /></span>
+                        <p className="classroom-empty-title">No classrooms yet</p>
+                        <p className="classroom-empty-text">
+                            Create your first classroom to see its details here.
+                        </p>
+                    </div>
+                )}
             </div>
 
+            {/* Create Class modal */}
             <Modal
                 isOpen={isModalOpen}
                 onClose={closeModal}

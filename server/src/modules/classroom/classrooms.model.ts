@@ -47,8 +47,8 @@ class Classrooms {
         try {
             const { section, gradeLevel, description, teacherId, academicYear, semester } = classroom;
             const query = `
-                INSERT INTO classrooms (name, code, section, grade_level, description, teacher_id, academic_year, semester)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO classrooms (section, grade_level, description, teacher_id, academic_year, semester)
+                VALUES (?, ?, ?, ?, ?, ?)
             `;
             const values = [
                 section ?? null,

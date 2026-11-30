@@ -8,8 +8,6 @@ const router: Router = Router();
 router.get("/", classroomsController.listClassrooms);
 /** POST / - Creates a classroom. */
 router.post("/", classroomsController.createClassroom);
-/** GET /code/:code - Retrieves a classroom by code. */
-router.get("/code/:code", classroomsController.getClassroomByCode);
 /** GET /teacher/:teacherId - Lists all classrooms assigned to a teacher id. */
 router.get("/teacher/:teacherId", classroomsController.getClassroomsByTeacherId);
 /** GET /:id - Retrieves a single classroom by id. */

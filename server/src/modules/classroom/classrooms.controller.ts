@@ -14,7 +14,7 @@ const parseStringParam = (value: unknown): string =>
 export const listClassrooms = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
         const classrooms = await classroomsService.findAll();
-        res.status(200).json(classrooms);
+        res.status(200).json({ payload: classrooms });
     } catch (error) {
         next(error);
     }
@@ -24,16 +24,6 @@ export const listClassrooms = async (_req: Request, res: Response, next: NextFun
 export const getClassroom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
         const classroom = await classroomsService.findById(parseId(req.params.id));
-        res.status(200).json(classroom);
-    } catch (error) {
-        next(error);
-    }
-};
-
-/** GET /code/:code - Responds with the classroom matching the given code. */
-export const getClassroomByCode = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-        const classroom = await classroomsService.findByCode(parseStringParam(req.params.code));
         res.status(200).json(classroom);
     } catch (error) {
         next(error);

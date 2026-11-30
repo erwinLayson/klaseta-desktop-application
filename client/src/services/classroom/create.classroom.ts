@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api } from "../../api/fetchData";
 import type { Classroom } from "../../types/classroom.types";
 
-export function ClassroomService(onSuccess?: () => void) {
+export const ClassroomService = (onSuccess?: () => void) => {
     const [loading, setLoading] = useState<boolean>(false);
 
     async function handleCreateClassroomSubmit(event: React.FormEvent<HTMLFormElement>) {
