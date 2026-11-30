@@ -1,4 +1,10 @@
+import { useState } from "react";
+import { Modal } from "../../components/Modal";
+
+
 export function ClassesHistoryPages() {
+    const [isModalOpen, setIsModalOpen] = useState(false)
+
     return (
         <div className="dashboard-page">
             <div className="dashboard-page-header">
@@ -15,7 +21,39 @@ export function ClassesHistoryPages() {
                 <p className="dashboard-card-muted mt-1">
                     Your assigned classrooms and session history will appear here.
                 </p>
+
+                <button
+                    type="button"
+                    className="btn btn-primary mt-4"
+                    onClick={() => setIsModalOpen(prev => !prev)}
+                >
+                    + Create Classroom
+                </button>
             </div>
+
+            <Modal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                title="Create Classroom"
+                size="md"
+                footer={
+                    <div className="flex items-center gap-2.5">
+                        <button
+                            type="button"
+                            className="btn btn-secondary"
+                            onClick={() => setIsModalOpen(false)}
+                        >
+                            Cancel
+                        </button>
+                        <button type="button" className="btn btn-primary">
+                            Create Classroom
+                        </button>
+                    </div>
+                }
+            >
+                <p>Hello World</p>
+            </Modal>
+
         </div>
     );
 }
