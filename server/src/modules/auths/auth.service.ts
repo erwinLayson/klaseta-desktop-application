@@ -1,9 +1,9 @@
-import UserModel from "../model/users.model.js";
+import UserModel from "../users/users.model.js";
 import { pool } from "../../database/database.conn.js";
 import httpErrors from "../../utils/http-error.js";
 import bcrypt from "bcrypt";
 
-import type { User } from "../users/user.types.js";
+import type { User } from "../users/users.types.js";
 import type { Teacher } from "../teachers/teachers.types.js";
 
 import { normalizeString } from "../../helper/normalizeString.js";

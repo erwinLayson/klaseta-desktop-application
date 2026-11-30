@@ -4,7 +4,7 @@ import HttpError from "../../utils/http-error.js";
 import RequestError from "../../utils/request-error.js";
 import ServerError from "../../utils/server-error.js";
 import type { PublicStudent, Student, StudentUpdate } from "./students.types.js";
-import { userRoles } from "../users/user.types.js";
+import { userRoles } from "../users/users.types.js";
 import Students from "./students.model.js";
 import UserService from "../users/users.service.js"
 

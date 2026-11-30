@@ -3,8 +3,8 @@ import { pool } from "../../database/database.conn.js";
 import HttpError from "../../utils/http-error.js";
 import RequestError from "../../utils/request-error.js";
 import ServerError from "../../utils/server-error.js";
-import type { PublicUser, User, UserUpdate } from "./user.types.js";
-import Users from "../model/users.model.js";
+import type { PublicUser, User, UserUpdate } from "./users.types.js";
+import Users from "./users.model.js";
 
 import bcyrpt from "bcrypt";
 

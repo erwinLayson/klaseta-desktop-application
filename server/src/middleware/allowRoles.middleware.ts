@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import HttpError from "../utils/http-error.js";
-import type { UserRole } from "../modules/users/user.types.js";
+import type { UserRole } from "../modules/users/users.types.js";
 
 /**
  * Restricts route access to users with one of the allowed roles.

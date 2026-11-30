@@ -1,6 +1,6 @@
 /** User CRUD routes mounted at /api/users. */
 import { Router } from "express";
-import * as usersController from "../controller/users.controller.js";
+import * as usersController from "./users.controller.js";
 
 const router: Router = Router();
 

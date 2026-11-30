@@ -1,11 +1,11 @@
 import type { PoolConnection, ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import type { PublicUser, User, UserRow, UserUpdate } from "../types/user.types.js";
-import ServerError from "../types/server-error.js";
+import type { PublicUser, User, UserRow, UserUpdate } from "./users.types.js";
+import ServerError from "../../utils/server-error.js";
 
 /** Data-access layer for the `users` table; each instance works on one pooled connection. */
 class Users {
     /** @param connection - Connection borrowed from the pool for this unit of work. */
-    constructor(private connection: PoolConnection) {}
+    constructor(private connection: PoolConnection) { }
 
     /**
      * Inserts a new user row.
@@ -18,7 +18,7 @@ class Users {
             const query = `INSERT INTO users (email, password, username, role) VALUES (?, ?, ?, ?)`;
             const [result] = await this.connection.execute<ResultSetHeader>(query, [email, password, username, role]);
             return result.insertId;
-        }catch(err: any) {
+        } catch (err: any) {
             throw new ServerError(err, "Internal Server Error")
         }
     }
@@ -30,7 +30,7 @@ class Users {
                 `SELECT id, email, username, role FROM users ORDER BY id`
             );
             return rows as PublicUser[];
-        }catch(err: any) {
+        } catch (err: any) {
             throw new ServerError(err)
         }
     }
@@ -42,11 +42,11 @@ class Users {
     async findById(id: number): Promise<PublicUser | null> {
         try {
             const [rows] = await this.connection.execute<RowDataPacket[]>(
-            `SELECT id, email, username FROM users WHERE id = ?`,
+                `SELECT id, email, username FROM users WHERE id = ?`,
                 [id]
             );
             return (rows[0] as PublicUser | undefined) ?? null;
-        }catch(err: any) {
+        } catch (err: any) {
             throw new ServerError(err)
         }
     }
@@ -63,7 +63,7 @@ class Users {
                 [email]
             );
             return (rows[0] as UserRow | undefined) ?? null;
-        }catch(err: any) {
+        } catch (err: any) {
             throw new ServerError(err)
         }
     }
@@ -75,11 +75,11 @@ class Users {
     async findByUsername(username: string): Promise<UserRow | null> {
         try {
             const [rows] = await this.connection.execute<RowDataPacket[]>(
-            `SELECT id, email, username, role, password FROM users WHERE username = ?`,
+                `SELECT id, email, username, role, password FROM users WHERE username = ?`,
                 [username]
             );
             return (rows[0] as UserRow | undefined) ?? null;
-        }catch(err: any) {
+        } catch (err: any) {
             throw new ServerError(err)
         }
     }
@@ -117,7 +117,7 @@ class Users {
             const query = `UPDATE users SET ${sets.join(", ")} WHERE id = ?`;
             const [result] = await this.connection.execute<ResultSetHeader>(query, [...values, id]);
             return result.affectedRows > 0;
-        }catch(err: any) {
+        } catch (err: any) {
             throw new ServerError(err)
         }
     }
@@ -129,11 +129,11 @@ class Users {
     async deleteById(id: number): Promise<boolean> {
         try {
             const [result] = await this.connection.execute<ResultSetHeader>(
-            `DELETE FROM users WHERE id = ?`,
+                `DELETE FROM users WHERE id = ?`,
                 [id]
             );
             return result.affectedRows > 0;
-        }catch(err: any) {
+        } catch (err: any) {
             throw new ServerError(err)
         }
     }

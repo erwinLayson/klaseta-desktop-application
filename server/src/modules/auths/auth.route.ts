@@ -1,6 +1,6 @@
 /** Authentication routes mounted at /api/auth/users. */
-import * as authController from '../controller/auth.controller.js';
-import { verifyToken } from '../middleware/auth.middleware.js';
+import * as authController from './auth.controller.js';
+import { verifyToken } from '../../middleware/auth.middleware.js';
 import { Router } from 'express';
 
 const router: Router = Router();

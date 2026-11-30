@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import jwt from "jsonwebtoken";
 import type { Request, Response, NextFunction } from "express";
 import { errorMiddleware, verifyToken, allowRoles } from "../middleware/index.js";
-import { userRoles } from "../modules/users/user.types.js";
+import { userRoles } from "../modules/users/users.types.js";
 import HttpError from "../utils/http-error.js";
 import RequestError from "../utils/request-error.js";
 import ServerError from "../utils/server-error.js";

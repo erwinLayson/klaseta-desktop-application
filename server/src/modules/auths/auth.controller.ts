@@ -1,10 +1,10 @@
 import type { Request, Response, NextFunction } from "express";
-import authService from "../modules/auths/auth.service.js";
-import type { User } from "../types/user.types.js";
-import type { Teacher } from "../types/teacher.types.js";
+import authService from "./auth.service.js";
+import type { User } from "../users/users.types.js";
+import type { Teacher } from "../teachers/teachers.types.js";
 
 import jwt from "jsonwebtoken";
-import isValidEnv from "../helper/isValidEnv.js";
+import isValidEnv from "../../helper/isValidEnv.js";
 
 
 function validatePayload<T extends object>(payload: T): void {
