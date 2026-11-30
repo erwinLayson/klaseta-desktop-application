@@ -1,4 +1,4 @@
-import {api} from "../api/fetchData";
+import {api} from "./api/fetchData";
 
 api.interceptors.response.use(
     (response) => {

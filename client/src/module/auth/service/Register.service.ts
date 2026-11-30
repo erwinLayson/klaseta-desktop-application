@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api } from "../api/fetchData";
+import { api } from "../../../utils/api/fetchData";
 
 type Teacher = {
     firstname: string,

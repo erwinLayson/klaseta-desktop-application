@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Outlet } from "react-router-dom"
 import { FiMenu } from "react-icons/fi"
 import { Sidebar } from "./Sidebar"
-import "../styles/DashboardLayout.css"
+import "../utils/styles/DashboardLayout.css"
 
 export function DashboardLayout() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);

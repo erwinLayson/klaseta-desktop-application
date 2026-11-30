@@ -1,6 +1,6 @@
 import {  useEffect, useState } from "react";
-import type { ClassroomRecord } from "../../types/classroom.types";
-import { api } from "../../api/fetchData";
+import type { ClassroomRecord } from "../types/classroom.types";
+import { api } from "../../../utils/api/fetchData";
 
 export const ClassroomList = () => {
     // Implementation for listing classrooms

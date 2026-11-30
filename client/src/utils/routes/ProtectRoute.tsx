@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useUser } from "../hooks/useUser";
+import { useUser } from "../../module/auth/hooks/useUser";
 
 
 export function ProtectRoute({allowedRoles}: {allowedRoles: string[]}) {

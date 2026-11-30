@@ -1,14 +1,14 @@
 import { NavLink } from "react-router-dom"
-import { PasswordInput } from "../components/PasswordInput"
-import { LoginPagesService } from "../services/Login.service"
+import { PasswordInput } from "../../../components/PasswordInput"
+import { LoginService } from "../service/index"
 import "../styles/Loginpages.css"
-import "../styles/ButtonSpinner.css"
+import "../../../utils/styles/ButtonSpinner.css"
 
 export function LoginPages() {
     const {
         handleLoginSubmit,
         loading: isSigningIn
-    } = LoginPagesService();
+    } = LoginService();
 
     return (
         <div className="login-page flex min-h-screen w-full items-center justify-center p-4 sm:p-6">

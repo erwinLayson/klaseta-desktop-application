@@ -7,15 +7,15 @@ import "./utils/ErrorInterceptor"
 
 import {
   LoginPages
-} from "./pages/LoginPages"
-import {RegisterPages} from "./pages/RegisterPages"
+} from "./module/auth/pages/LoginPages"
+import {RegisterPages} from "./module/auth/pages/RegisterPages"
 import { DashboardLayout } from "./components/DashboardLayout"
-import { DashboardPages } from "./pages/dashboard/DashboardPages"
-import { ClassesHistoryPages } from "./pages/dashboard/ClassesHistoryPages"
-import { SettingsPages } from "./pages/dashboard/SettingsPages"
-import { ProtectRoute } from './routes/ProtectRoute'
+import { DashboardPages } from "./module/teacher/pages/Dashboard"
+import { ClassesHistoryPages } from "./module/teacher/pages/Classroom"
+import { SettingsPages } from "./module/teacher/pages/Settings"
+import { ProtectRoute } from './utils/routes/ProtectRoute'
 
-import { ROLES } from './types/user.types'
+import { ROLES } from './module/auth/types/user.types'
 
 export default function App() {
   return(

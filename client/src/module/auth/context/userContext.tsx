@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState, type ReactNode } from "react"
 
 import type{User} from "../types/user.types"
-import { api } from "../api/fetchData"
+import { api } from "../../../utils/api/fetchData"
 
 type UserContext = {
     user: User | null,

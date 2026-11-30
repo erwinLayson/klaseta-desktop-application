@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { FiX } from "react-icons/fi";
-import "../styles/Modal.css";
+import "../utils/styles/Modal.css";
 
 type ModalSize = "sm" | "md" | "lg";
 

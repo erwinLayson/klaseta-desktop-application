@@ -1,9 +1,9 @@
 import { NavLink } from "react-router-dom"
-import { PasswordInput } from "../components/PasswordInput"
+import { PasswordInput } from "../../../components/PasswordInput"
 import "../styles/Registerpages.css"
-import "../styles/ButtonSpinner.css"
+import "../../../utils/styles/ButtonSpinner.css"
 
-import { RegisterService } from "../services/register.service"
+import { RegisterService } from "../service/"
 
 export function RegisterPages() {
     const {

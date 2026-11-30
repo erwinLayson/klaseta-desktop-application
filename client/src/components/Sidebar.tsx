@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom"
 import { FiLayout } from "react-icons/fi"
-import { navigationLinks } from "../constants/navigation"
-import "../styles/Sidebar.css"
+import { navigationLinks } from "../module/teacher/constants/navigation"
+import "../utils/styles/Sidebar.css"
 
 type SidebarProps = {
     isOpen: boolean;

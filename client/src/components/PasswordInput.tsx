@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { FiEye, FiEyeOff } from "react-icons/fi"
-import "../styles/PasswordInput.css"
+import "../utils/styles/PasswordInput.css"
 
 type PasswordInputProps = {
     id?: string;

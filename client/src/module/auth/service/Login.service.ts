@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api } from "../api/fetchData";
+import { api } from "../../../utils/api/fetchData";
 import { useUser } from "../hooks/useUser";
 import { useNavigate } from "react-router-dom";
 
@@ -8,7 +8,7 @@ type LoginCredentials = {
     password: string;
 }
 
-export function LoginPagesService() {
+export function LoginService() {
     const navigate = useNavigate();
     const [loading, setLoading] = useState<boolean>(false);
     const {setUser} = useUser();
