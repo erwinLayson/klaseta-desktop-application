@@ -49,10 +49,9 @@ class ClassroomsService {
 
     /** Validates the payload for creating a classroom. */
     private validateCreate(classroom: Classroom): void {
-        if (!classroom || !isNonEmptyString(classroom.name)) {
-            throw new RequestError("name is required");
+        if (!classroom || !isNonEmptyString(classroom.section)) {
+            throw new RequestError("section is required");
         }
-        this.validateOptionalString(classroom.code, "code");
         this.validateOptionalString(classroom.section, "section");
         this.validateOptionalString(classroom.gradeLevel, "gradeLevel");
         this.validateOptionalString(classroom.description, "description");
@@ -66,10 +65,9 @@ class ClassroomsService {
         if (!changes) {
             throw new RequestError("Bad request");
         }
-        if (changes.name !== undefined && !isNonEmptyString(changes.name)) {
-            throw new RequestError("name must be a non-empty string");
+        if (changes.section !== undefined && !isNonEmptyString(changes.section)) {
+            throw new RequestError("section must be a non-empty string");
         }
-        this.validateOptionalString(changes.code, "code");
         this.validateOptionalString(changes.section, "section");
         this.validateOptionalString(changes.gradeLevel, "gradeLevel");
         this.validateOptionalString(changes.description, "description");
@@ -86,9 +84,14 @@ class ClassroomsService {
         this.validateCreate(classroom);
 
         return this.withModels(async (classrooms) => {
-            if (isNonEmptyString(classroom.code) && (await classrooms.findByCode(classroom.code))) {
-                throw new HttpError(409, "A classroom with this code already exists");
+            if (isNonEmptyString(classroom.section)) {
+                const existing = await classrooms.findBySection(classroom.section);
+                if(classroom.gradeLevel === existing?.gradeLevel) {
+                    throw new HttpError(409, "A classroom with this section and grade level already exists");
+                }
             }
+
+
             if (classroom.teacherId != null && !(await TeacherService.findById(classroom.teacherId))) {
                 throw new HttpError(404, "Teacher not found");
             }
@@ -124,11 +127,11 @@ class ClassroomsService {
      * Retrieves a classroom by its unique code.
      * @throws HttpError 404 when no classroom matches the code.
      */
-    async findByCode(code: string): Promise<PublicClassroom> {
-        if (!isNonEmptyString(code)) {
-            throw new RequestError("Invalid classroom code");
+    async findBySection(section: string): Promise<PublicClassroom> {
+        if (!isNonEmptyString(section)) {
+            throw new RequestError("Invalid classroom section");
         }
-        const classroom = await this.withModels((classrooms) => classrooms.findByCode(code));
+        const classroom = await this.withModels((classrooms) => classrooms.findBySection(section));
         if (!classroom) {
             throw new HttpError(404, "Classroom not found");
         }
@@ -155,10 +158,10 @@ class ClassroomsService {
                 throw new HttpError(404, "Classroom not found");
             }
 
-            if (isNonEmptyString(changes.code) && changes.code !== existing.code) {
-                const duplicate = await classrooms.findByCode(changes.code);
+            if (isNonEmptyString(changes.section) && changes.section !== existing.section) {
+                const duplicate = await classrooms.findBySection(changes.section);
                 if (duplicate && duplicate.id !== id) {
-                    throw new HttpError(409, "A classroom with this code already exists");
+                    throw new HttpError(409, "A classroom with this section already exists");
                 }
             }
 
