@@ -1,6 +1,4 @@
 export type Classroom = {
-    name: string;
-    code?: string | null;
     section?: string | null;
     gradeLevel: string | null;
     description?: string | null;

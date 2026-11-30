@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { api } from "../api/fetchData";
-import type { Classroom } from "../types/classroom.types";
+import { api } from "../../api/fetchData";
+import type { Classroom } from "../../types/classroom.types";
 
 export function ClassroomService(onSuccess?: () => void) {
     const [loading, setLoading] = useState<boolean>(false);
@@ -11,11 +11,9 @@ export function ClassroomService(onSuccess?: () => void) {
         const form = event.currentTarget;
         const data = new FormData(form);
         const classroom = {
-            name: data.get("name"),
-            code: data.get("code"),
             section: data.get("section"),
             gradeLevel: data.get("gradeLevel"),
-            description: data.get("description")
+            ...(data.get("description") && { description: data.get("description") })
         } as Classroom;
 
         for(const [key, value] of Object.entries(classroom)) {

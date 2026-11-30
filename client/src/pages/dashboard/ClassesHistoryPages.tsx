@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Modal } from "../../components/Modal";
-import { ClassroomService } from "../../services/classroom.service";
+import { ClassroomService } from "../../services/classroom/create.classroom";
 import "../../styles/ButtonSpinner.css";
 
 export function ClassesHistoryPages() {
@@ -80,16 +80,6 @@ export function ClassesHistoryPages() {
                 >
                     <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                         <div className="modal-form-field">
-                            <label className="modal-form-label" htmlFor="name">Class Name</label>
-                            <input className="modal-form-control" type="text" name="name" id="name" placeholder="Class name" required />
-                        </div>
-
-                        <div className="modal-form-field">
-                            <label className="modal-form-label" htmlFor="code">Class Code</label>
-                            <input className="modal-form-control" type="text" name="code" id="code" placeholder="Class code" spellCheck={false} required />
-                        </div>
-
-                        <div className="modal-form-field">
                             <label className="modal-form-label" htmlFor="section">Class Section</label>
                             <input className="modal-form-control" type="text" name="section" id="section" placeholder="Class section" required />
                         </div>
@@ -100,8 +90,10 @@ export function ClassesHistoryPages() {
                         </div>
 
                         <div className="modal-form-field sm:col-span-2">
-                            <label className="modal-form-label" htmlFor="description">Description</label>
-                            <textarea className="modal-form-control modal-form-control--textarea" name="description" placeholder="Description" id="description" required />
+                            <label className="modal-form-label" htmlFor="description">
+                                Description (Optional)
+                            </label>
+                            <textarea className="modal-form-control modal-form-control--textarea" name="description" placeholder="Description" id="description" />
                         </div>
                     </div>
                 </form>
