@@ -1,6 +1,6 @@
 /** Student CRUD routes mounted at /api/students. */
 import { Router } from "express";
-import * as studentsController from "../controller/students.controller.js";
+import * as studentsController from "./students.controller.js";
 
 const router: Router = Router();
 

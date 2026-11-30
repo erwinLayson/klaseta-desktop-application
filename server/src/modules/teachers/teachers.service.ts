@@ -1,15 +1,15 @@
 import type { Pool, PoolConnection } from "mysql2/promise";
-import { pool } from "../database/database.conn.js";
-import HttpError from "../types/http-error.js";
-import RequestError from "../types/request-error.js";
-import ServerError from "../types/server-error.js";
-import type { PublicTeacher, Teacher, TeacherUpdate } from "../types/teacher.types.js";
-import { userRoles } from "../types/user.types.js";
-import Teachers from "../model/teachers.model.js";
-import UserService from "./users.service.js"
+import { pool } from "../../database/database.conn.js";
+import HttpError from "../../utils/http-error.js";
+import RequestError from "../../utils/request-error.js";
+import ServerError from "../../utils/server-error.js";
+import type { PublicTeacher, Teacher, TeacherUpdate } from "./teachers.types.js";
+import { userRoles } from "../users/user.types.js";
+import Teachers from "./teachers.model.js";
+import UserService from "../users/users.service.js"
 
-import { isNonEmptyString } from "../helper/isNonEmptyString.js";
-import isValidEnv from "../helper/isValidEnv.js";
+import { isNonEmptyString } from "../../helper/isNonEmptyString.js";
+import isValidEnv from "../../helper/isValidEnv.js";
 
 /** Business logic for teachers: validation plus user-link and uniqueness checks. */
 class TeachersService {

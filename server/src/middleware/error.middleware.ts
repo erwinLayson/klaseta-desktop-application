@@ -1,7 +1,7 @@
 import type { ErrorRequestHandler } from "express";
-import HttpError from "../types/http-error.js";
-import RequestError from "../types/request-error.js";
-import ServerError from "../types/server-error.js";
+import HttpError from "../utils/http-error.js";
+import RequestError from "../utils/request-error.js";
+import ServerError from "../utils/server-error.js";
 
 /** Express error handler that maps application errors to JSON HTTP responses. */
 export const errorMiddleware: ErrorRequestHandler = (err, _req, res, _next) => {

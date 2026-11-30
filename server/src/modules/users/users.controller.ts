@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import usersService from "../service/users.service.js";
+import usersService from "../modules/users/users.service.js";
 import type { User, UserUpdate } from "../types/user.types.js";
 
 /** Converts a route parameter string into a number, or `NaN` when it is missing. */
@@ -30,7 +30,7 @@ export const getUser = async (req: Request, res: Response, next: NextFunction): 
 export const createUser = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
         const payload = req.body as User;;
-        const user = await usersService.create({...payload, password: String(payload.password)});
+        const user = await usersService.create({ ...payload, password: String(payload.password) });
         res.status(201).json(user);
     } catch (error) {
         next(error);

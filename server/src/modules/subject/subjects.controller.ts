@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import subjectsService from "../service/subjects.service.js";
-import type { Subject, SubjectUpdate } from "../types/subject.types.js";
+import subjectsService from "./subjects.service.js";
+import type { Subject, SubjectUpdate } from "./subjects.types.js";
 
 /** Converts a route parameter string into a number, or `NaN` when it is missing. */
 const parseId = (value: unknown): number =>

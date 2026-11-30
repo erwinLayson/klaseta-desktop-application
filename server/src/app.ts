@@ -22,12 +22,12 @@ app.use(cors({
 import { checkDatabaseConnection } from "./database/database.conn.js"
 checkDatabaseConnection()
 
-import userRoutes from "./routes/users.routes.js";
-import authRoutes from "./routes/auth.route.js";
-import teacherRoutes from "./routes/teachers.routes.js";
-import studentRoutes from "./routes/students.routes.js";
-import classroomRoutes from "./routes/classrooms.routes.js";
-import subjectRoutes from "./routes/subjects.routes.js";
+import userRoutes from "./modules/users/users.routes.js";
+import authRoutes from "./modules/auths/auth.route.js";
+import teacherRoutes from "./modules/teachers/teachers.routes.js";
+import studentRoutes from "./modules/students/students.routes.js";
+import classroomRoutes from "./modules/classroom/classrooms.routes.js";
+import subjectRoutes from "./modules/subject/subjects.routes.js";
 
 // Routes
 app.use("/api/auth/users", authRoutes);

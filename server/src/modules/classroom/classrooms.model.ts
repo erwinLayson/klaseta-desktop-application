@@ -1,6 +1,6 @@
 import type { PoolConnection, ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import type { Classroom, ClassroomUpdate, PublicClassroom } from "../types/classroom.types.js";
-import ServerError from "../types/server-error.js";
+import type { Classroom, ClassroomUpdate, PublicClassroom } from "./classrooms.stypes.js";
+import ServerError from "../../utils/server-error.js";
 
 /** Raw `classrooms` row shape as returned by MySQL, using snake_case columns. */
 type ClassroomRowPacket = RowDataPacket & {

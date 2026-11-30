@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import teachersService from "../service/teachers.service.js";
-import type { Teacher, TeacherUpdate } from "../types/teacher.types.js";
+import teachersService from "./teachers.service.js";
+import type { Teacher, TeacherUpdate } from "./teachers.types.js";
 
 /** Converts a route parameter string into a number, or `NaN` when it is missing. */
 const parseId = (value: unknown): number =>

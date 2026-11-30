@@ -1,6 +1,6 @@
 /** Classroom CRUD routes mounted at /api/classrooms. */
 import { Router } from "express";
-import * as classroomsController from "../controller/classrooms.controller.js";
+import * as classroomsController from "./classrooms.controller.js";
 
 const router: Router = Router();
 

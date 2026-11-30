@@ -1,11 +1,11 @@
 import type { Pool } from "mysql2/promise";
-import { pool } from "../database/database.conn.js";
-import HttpError from "../types/http-error.js";
-import RequestError from "../types/request-error.js";
-import ServerError from "../types/server-error.js";
-import type { PublicSubject, Subject, SubjectUpdate } from "../types/subject.types.js";
-import Subjects from "../model/subjects.model.js";
-import { isNonEmptyString } from "../helper/isNonEmptyString.js";
+import { pool } from "../../database/database.conn.js";
+import HttpError from "../../utils/http-error.js";
+import RequestError from "../../utils/request-error.js";
+import ServerError from "../../utils/server-error.js";
+import type { PublicSubject, Subject, SubjectUpdate } from "./subjects.types.js";
+import Subjects from "./subjects.model.js";
+import { isNonEmptyString } from "../../helper/isNonEmptyString.js";
 
 /** Business logic for subjects: validation and code uniqueness checks. */
 class SubjectsService {

@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
-import HttpError from "../types/http-error.js";
+import HttpError from "../utils/http-error.js";
 import isValidEnv from "../helper/isValidEnv.js";
-import type { PublicUser } from "../types/user.types.js";
+import type { PublicUser } from "../modules/users/user.types.js";
 
 /**
  * Verifies the JWT stored in the `token` cookie and attaches its payload to `req.user`.

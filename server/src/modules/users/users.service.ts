@@ -1,14 +1,14 @@
 import type { Pool, PoolConnection } from "mysql2/promise";
-import { pool } from "../database/database.conn.js";
-import HttpError from "../types/http-error.js";
-import RequestError from "../types/request-error.js";
-import ServerError from "../types/server-error.js";
-import type { PublicUser, User, UserUpdate } from "../types/user.types.js";
+import { pool } from "../../database/database.conn.js";
+import HttpError from "../../utils/http-error.js";
+import RequestError from "../../utils/request-error.js";
+import ServerError from "../../utils/server-error.js";
+import type { PublicUser, User, UserUpdate } from "./user.types.js";
 import Users from "../model/users.model.js";
 
 import bcyrpt from "bcrypt";
 
-import { isNonEmptyString } from "../helper/isNonEmptyString.js"
+import { isNonEmptyString } from "../../helper/isNonEmptyString.js"
 
 /** Business logic for users: validation, uniqueness checks, and password hashing. */
 class UsersService {

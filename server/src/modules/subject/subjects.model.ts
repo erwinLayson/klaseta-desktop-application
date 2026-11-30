@@ -1,6 +1,6 @@
 import type { PoolConnection, ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import type { PublicSubject, Subject, SubjectUpdate } from "../types/subject.types.js";
-import ServerError from "../types/server-error.js";
+import type { PublicSubject, Subject, SubjectUpdate } from "./subjects.types.js";
+import ServerError from "../../utils/server-error.js";
 
 /** Raw `subjects` row shape as returned by MySQL, using snake_case columns. */
 type SubjectRowPacket = RowDataPacket & {

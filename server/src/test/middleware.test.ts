@@ -2,10 +2,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import jwt from "jsonwebtoken";
 import type { Request, Response, NextFunction } from "express";
 import { errorMiddleware, verifyToken, allowRoles } from "../middleware/index.js";
-import { userRoles } from "../types/user.types.js";
-import HttpError from "../types/http-error.js";
-import RequestError from "../types/request-error.js";
-import ServerError from "../types/server-error.js";
+import { userRoles } from "../modules/users/user.types.js";
+import HttpError from "../utils/http-error.js";
+import RequestError from "../utils/request-error.js";
+import ServerError from "../utils/server-error.js";
 
 /** Creates mock Express Response object for testing */
 function createMockResponse() {

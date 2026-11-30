@@ -1,6 +1,6 @@
 /** Subject CRUD routes mounted at /api/subjects. */
 import { Router } from "express";
-import * as subjectsController from "../controller/subjects.controller.js";
+import * as subjectsController from "./subjects.controller.js";
 
 const router: Router = Router();
 

@@ -1,12 +1,12 @@
 import type { Pool } from "mysql2/promise";
-import { pool } from "../database/database.conn.js";
-import HttpError from "../types/http-error.js";
-import RequestError from "../types/request-error.js";
-import ServerError from "../types/server-error.js";
-import type { Classroom, ClassroomUpdate, PublicClassroom } from "../types/classroom.types.js";
-import Classrooms from "../model/classrooms.model.js";
-import Teachers from "../model/teachers.model.js";
-import { isNonEmptyString } from "../helper/isNonEmptyString.js";
+import { pool } from "../../database/database.conn.js";
+import HttpError from "../../utils/http-error.js";
+import RequestError from "../../utils/request-error.js";
+import ServerError from "../../utils/server-error.js";
+import type { Classroom, ClassroomUpdate, PublicClassroom } from "./classrooms.stypes.js";
+import Classrooms from "../classroom/classrooms.model.js";
+import Teachers from "../teachers/teachers.model.js";
+import { isNonEmptyString } from "../../helper/isNonEmptyString.js";
 
 /** Business logic for classrooms: validation, code uniqueness, and teacher link checks. */
 class ClassroomsService {

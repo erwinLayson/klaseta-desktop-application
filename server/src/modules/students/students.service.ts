@@ -1,18 +1,16 @@
 import type { Pool, PoolConnection } from "mysql2/promise";
-import { pool } from "../database/database.conn.js";
-import HttpError from "../types/http-error.js";
-import RequestError from "../types/request-error.js";
-import ServerError from "../types/server-error.js";
-import type { PublicStudent, Student, StudentUpdate } from "../types/student.types.js";
-import { userRoles } from "../types/user.types.js";
-import Students from "../model/students.model.js";
-import UserService from "./users.service.js"
+import { pool } from "../../database/database.conn.js";
+import HttpError from "../../utils/http-error.js";
+import RequestError from "../../utils/request-error.js";
+import ServerError from "../../utils/server-error.js";
+import type { PublicStudent, Student, StudentUpdate } from "./students.types.js";
+import { userRoles } from "../users/user.types.js";
+import Students from "./students.model.js";
+import UserService from "../users/users.service.js"
 
-import bcrypt from "bcrypt";
-
-import { isNonEmptyString } from "../helper/isNonEmptyString.js";
-import isValidEnv from "../helper/isValidEnv.js";
-import usersService from "./users.service.js";
+import { isNonEmptyString } from "../../helper/isNonEmptyString.js";
+import isValidEnv from "../../helper/isValidEnv.js";
+import usersService from "../users/users.service.js";
 
 /** Business logic for students: validation plus user-link and uniqueness checks. */
 class StudentsService {
@@ -69,12 +67,12 @@ class StudentsService {
 
     /** Ensures a create payload has the student name and credentials needed for the user account. */
     private validateCreate(student: Student): void {
-        if(typeof student !== "object" || student === null) {
+        if (typeof student !== "object" || student === null) {
             throw new RequestError("Invalid student payload");
         }
 
-        for(const [key, value] of Object.entries(student)) {
-            if(!isNonEmptyString(value)) {
+        for (const [key, value] of Object.entries(student)) {
+            if (!isNonEmptyString(value)) {
                 throw new RequestError(`Invalid ${key}`);
             }
         }
