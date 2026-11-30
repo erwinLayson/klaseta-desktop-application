@@ -6,9 +6,9 @@ export type User = {
 };
 
 
-const ROLES = {
+export const ROLES = {
     TEACHER: "teacher",
     STUDENT: "student"
 } as const;
 
-type UserRole = typeof ROLES[keyof typeof ROLES]
+export type UserRole = typeof ROLES[keyof typeof ROLES]

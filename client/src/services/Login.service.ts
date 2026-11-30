@@ -34,7 +34,7 @@ export function LoginPagesService() {
         try {
             const response = await api.post('auth/users/login', credential)
             setUser(response.data.payload ?? null);
-            navigate("/dashboard")
+            navigate("/teacher/dashboard")
             form.reset()
         } finally {
             setLoading(false);

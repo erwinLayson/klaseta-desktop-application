@@ -2,7 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useUser } from "../hooks/useUser";
 
 
-export function ProtectRoute(allowedRoles: string[]) {
+export function ProtectRoute({allowedRoles}: {allowedRoles: string[]}) {
     const {
         user,
         loading

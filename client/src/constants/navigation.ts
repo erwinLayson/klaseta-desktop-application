@@ -10,22 +10,22 @@ export type NavigationLink = {
 export const navigationLinks: NavigationLink[] = [
     {
         label: "Dashboard",
-        path: "/dashboard",
+        path: "/teacher/dashboard",
         icon: FiGrid
     },
     {
         label: "Classes",
-        path: "/dashboard/classes",
+        path: "/teacher/classes",
         icon: FiBookOpen
     },
     {
         label: "History",
-        path: "/dashboard/history",
+        path: "/teacher/history",
         icon: FiClock
     },
     {
         label: "Settings",
-        path: "/dashboard/settings",
+        path: "/teacher/settings",
         icon: FiSettings
     }
 ]

@@ -13,6 +13,9 @@ import { DashboardLayout } from "./components/DashboardLayout"
 import { DashboardPages } from "./pages/dashboard/DashboardPages"
 import { ClassesHistoryPages } from "./pages/dashboard/ClassesHistoryPages"
 import { SettingsPages } from "./pages/dashboard/SettingsPages"
+import { ProtectRoute } from './routes/ProtectRoute'
+
+import { ROLES } from './types/user.types'
 
 export default function App() {
   return(
@@ -31,11 +34,13 @@ export default function App() {
             <RegisterPages/>
           }/>
 
-          <Route path='dashboard' element={<DashboardLayout/>}>
-            <Route index element={<DashboardPages/>}/>
-            <Route path='classes' element={<ClassesHistoryPages/>}/>
-            <Route path='history' element={<ClassesHistoryPages/>}/>
-            <Route path='settings' element={<SettingsPages/>}/>
+          <Route element={<ProtectRoute allowedRoles={[ROLES.TEACHER]}/>}>
+              <Route path='teacher' element={<DashboardLayout />}>
+                  <Route path='dashboard' element={<DashboardPages/>}/>
+                  <Route path='classes' element={<ClassesHistoryPages/>}/>
+                  <Route path='history' element={<ClassesHistoryPages/>}/>
+                  <Route path='settings' element={<SettingsPages/>}/>
+              </Route>
           </Route>
         </Routes>
       </Router>
