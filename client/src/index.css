@@ -1,7 +1,60 @@
 @import "tailwindcss";
-@import "./styles/Loginpages.css";
-@import "./styles/Registerpages.css";
-@import "./styles/ButtonSpinner.css";
-@import "./styles/PasswordInput.css";
-@import "./styles/Sidebar.css";
-@import "./styles/DashboardLayout.css";
+
+
+:root {
+    /* Brand */
+    --color-primary: #183B32;
+    --color-primary-hover: #245545;
+    --color-primary-active: #102B24;
+    --color-secondary: #789383;
+    --color-accent: #C6A878;
+
+    /* Backgrounds */
+    --color-background: #F5F3EC;
+    --color-surface: #FFFDF8;
+    --color-surface-muted: #EDEFE8;
+    --color-surface-hover: #F0F1E9;
+
+    /* Sidebar */
+    --color-sidebar: #183B32;
+    --color-sidebar-hover: #285344;
+    --color-sidebar-active: #315C4C;
+
+    /* Typography */
+    --color-text-primary: #252C28;
+    --color-text-secondary: #66736A;
+    --color-text-muted: #929A91;
+    --color-text-inverse: #FFFDF8;
+
+    /* Borders */
+    --color-border: #E3E4D9;
+    --color-border-strong: #C8D2C8;
+
+    /* Buttons */
+    --color-button-primary: #183B32;
+    --color-button-primary-hover: #245545;
+    --color-button-secondary: #E9EEE8;
+
+    /* Semantic */
+    --color-success: #287A50;
+    --color-success-bg: #E7F2E9;
+
+    --color-warning: #A66B1F;
+    --color-warning-bg: #F8EFD9;
+
+    --color-danger: #B34242;
+    --color-danger-bg: #F8E7E5;
+
+    --color-info: #3F708B;
+    --color-info-bg: #E6EFF3;
+
+    /* Focus */
+    --color-focus: #789383;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

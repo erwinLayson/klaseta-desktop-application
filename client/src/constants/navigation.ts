@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons"
-import { FiClock, FiGrid, FiSettings } from "react-icons/fi"
+import { FiClock, FiGrid, FiSettings, FiBookOpen } from "react-icons/fi"
 
 export type NavigationLink = {
     label: string;
@@ -16,7 +16,7 @@ export const navigationLinks: NavigationLink[] = [
     {
         label: "Classes",
         path: "/dashboard/classes",
-        icon: FiClock
+        icon: FiBookOpen
     },
     {
         label: "History",

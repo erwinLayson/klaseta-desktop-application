@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Outlet } from "react-router-dom"
 import { FiMenu } from "react-icons/fi"
 import { Sidebar } from "./Sidebar"
+import "../styles/DashboardLayout.css"
 
 export function DashboardLayout() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -28,16 +29,23 @@ export function DashboardLayout() {
 
             <div className="dashboard-main">
                 <header className="dashboard-topbar">
-                    <button
-                        className="dashboard-menu-button"
-                        type="button"
-                        aria-label="Open navigation"
-                        aria-expanded={isSidebarOpen}
-                        onClick={() => setIsSidebarOpen(true)}
-                    >
-                        <FiMenu aria-hidden="true" />
-                    </button>
-                    <span className="dashboard-topbar-title">Dashboard</span>
+                    <div className="dashboard-topbar-left">
+                        <button
+                            className="dashboard-menu-button"
+                            type="button"
+                            aria-label="Open navigation"
+                            aria-expanded={isSidebarOpen}
+                            onClick={() => setIsSidebarOpen(true)}
+                        >
+                            <FiMenu aria-hidden="true" />
+                        </button>
+                        <span className="dashboard-topbar-title">Dashboard</span>
+                    </div>
+
+                    <span className="dashboard-topbar-badge">
+                        <span className="dashboard-topbar-dot" aria-hidden="true" />
+                        Workspace
+                    </span>
                 </header>
 
                 <main className="dashboard-content">

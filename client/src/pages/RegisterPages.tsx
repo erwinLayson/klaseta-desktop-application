@@ -1,8 +1,9 @@
 import { NavLink } from "react-router-dom"
 import { PasswordInput } from "../components/PasswordInput"
 import "../styles/Registerpages.css"
+import "../styles/ButtonSpinner.css"
 
-import {RegisterService} from "../services/register.service"
+import { RegisterService } from "../services/register.service"
 
 export function RegisterPages() {
     const {
@@ -10,17 +11,22 @@ export function RegisterPages() {
         loading: isRegiterOngoing
     } = RegisterService()
 
-    return(
-        <div className="flex h-screen w-full justify-center items-center p-4">
-            <form 
-                className="grid gap-4 w-full max-w-2xl"
+    return (
+        <div className="register-page flex min-h-screen w-full items-center justify-center p-4 sm:p-6">
+            <form
+                className="register-card grid w-full max-w-xl gap-4"
                 onSubmit={handleRegisterSubmit}
-                >
-                <div className="register-header block text-center">
-                    <h1>Sign Up</h1>
+            >
+                <div className="register-header text-center">
+                    <span className="register-brand-pill">
+                        <span className="register-brand-dot" aria-hidden="true" />
+                        Klaseta
+                    </span>
+                    <h1>Create Account</h1>
+                    <p className="register-subtitle">Fill in your details to get started.</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <div className="register-field">
                         <label className="register-label" htmlFor="firstname">First Name</label>
                         <input className="register-input" type="text" name="firstname" id="firstname" placeholder="First name" />
@@ -38,12 +44,12 @@ export function RegisterPages() {
 
                     <div className="register-field">
                         <label className="register-label" htmlFor="email">Email</label>
-                        <input className="register-input" type="email" name="email" id="email" placeholder="email" />
+                        <input className="register-input" type="email" name="email" id="email" placeholder="you@school.edu" spellCheck={false} />
                     </div>
 
                     <div className="register-field">
-                        <label className="register-label" htmlFor="username">username</label>
-                        <input className="register-input" type="text" name="username" id="username" placeholder="username" />
+                        <label className="register-label" htmlFor="username">Username</label>
+                        <input className="register-input" type="text" name="username" id="username" placeholder="Username" spellCheck={false} />
                     </div>
 
                     <div className="register-field">
@@ -51,26 +57,26 @@ export function RegisterPages() {
                         <PasswordInput inputClassName="register-input" />
                     </div>
 
-                    <div className="register-field">
+                    <div className="register-field sm:col-span-2">
                         <label className="register-label" htmlFor="department">Department (optional)</label>
                         <input className="register-input" type="text" name="department" id="department" placeholder="Department" />
                     </div>
                 </div>
 
-                <div className="block text-center">
+                <div className="pt-1 text-center">
                     <button className="register-button" type="submit" disabled={isRegiterOngoing}>
                         {isRegiterOngoing ? (
                             <>
                                 <span className="button-spinner" aria-hidden="true" />
-                                <p>Signing Up</p>
+                                <span>Signing Up</span>
                             </>
                         ) : (
-                            <p>Sign up</p>
+                            <span>Sign Up</span>
                         )}
                     </button>
                 </div>
 
-                <div className="block text-center">
+                <div className="border-t border-[var(--color-border)] pt-3.5 text-center">
                     <NavLink className="register-switch-link" to="/login">
                         Already have an account? Sign in
                     </NavLink>
