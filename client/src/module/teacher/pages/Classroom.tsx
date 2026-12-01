@@ -11,8 +11,11 @@ import { ClassroomDetails } from "../../classroom/pages/ClassroomDetails"
 
 export function ClassesHistoryPages() {
     const [isModalOpen, setIsModalOpen] = useState(false)
+    function closeModal() {
+        setIsModalOpen(false)
+    }
 
-    // Classroom List Properties
+    // *!Classroom List Properties
     const {
         classrooms: classroomList,
         loading: isClassroomListLoading,
@@ -21,11 +24,7 @@ export function ClassesHistoryPages() {
         setClassroomDetails
     } = ClassroomList();
 
-    function closeModal() {
-        setIsModalOpen(false)
-    }
-
-    // Create Classroom properties
+    // *!Create Classroom properties
     const {
         handleCreateClassroomSubmit,
         loading: isCreatingClassroom
