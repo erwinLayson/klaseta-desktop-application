@@ -2,10 +2,12 @@ import {
     FiArrowLeft,
     FiBookOpen,
     FiCalendar,
+    FiEdit,
     FiHash,
     FiInfo,
     FiLayers,
-    FiUser
+    FiUser,
+    FiUserPlus
 } from "react-icons/fi";
 import type { ClassroomRecord } from "../types/classroom.types";
 import "../styles/ClassroomDetails.css";
@@ -68,6 +70,23 @@ export function ClassroomDetails({ classroom, onBack }: {
                     <dd>{displayValue(classroom.teacherId)}</dd>
                 </div>
             </dl>
+
+            <div className="classroom-details-actions">
+                <button
+                    type="button"
+                    className="btn btn-secondary classroom-details-action"
+                >
+                    <FiEdit aria-hidden="true" />
+                    <span>Update class</span>
+                </button>
+                <button
+                    type="button"
+                    className="btn btn-primary classroom-details-action"
+                >
+                    <FiUserPlus aria-hidden="true" />
+                    <span>Add student</span>
+                </button>
+            </div>
 
             <div className="classroom-details-description">
                 <span><FiInfo aria-hidden="true" /> Description</span>

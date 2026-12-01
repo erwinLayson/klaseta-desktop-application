@@ -100,6 +100,17 @@
   text-align: right;
 }
 
+.classroom-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.classroom-details-action svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
 .classroom-details-description {
   padding: 0.75rem 0.85rem;
   border-radius: 0.6rem;
