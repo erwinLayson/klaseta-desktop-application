@@ -15,7 +15,8 @@ export function ClassesHistoryPages() {
     const {
         classrooms: classroomList,
         loading: isClassroomListLoading,
-        fetchClassroomsList: ReFetchClassroomList
+        fetchClassroomsList: ReFetchClassroomList,
+        setClassroomDetails
     } = ClassroomList();
 
     function closeModal() {
@@ -75,7 +76,11 @@ export function ClassesHistoryPages() {
                 ) : classroomList.length > 0 ? (
                     <div className="classroom-grid">
                         {classroomList.map(classroom => (
-                            <ClassroomCard key={classroom.id} classroom={classroom} />
+                            <ClassroomCard 
+                                key={classroom.id} 
+                                classroom={classroom} 
+                                onClick={() => setClassroomDetails(classroom)}
+                            />
                         ))}
                     </div>
                 ) : (

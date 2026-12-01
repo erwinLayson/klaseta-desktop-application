@@ -2,7 +2,6 @@ import {api} from "./api/fetchData";
 
 api.interceptors.response.use(
     (response) => {
-        console.log("Response:", response.data);
         return response;
     },
     (error) => {

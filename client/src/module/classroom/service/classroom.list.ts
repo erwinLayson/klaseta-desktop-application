@@ -7,13 +7,16 @@ export const ClassroomList = () => {
     const [classrooms, setClassrooms] = useState<ClassroomRecord[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
 
+    // Implementation for fetching classrooms from the server and updating state
+      const [classroomDetails, setClassroomDetails] = useState<ClassroomRecord | null>(null)
+
+    // Fetch classrooms from the server and update state
     async function fetchClassroomsList() {
         // Fetch classrooms from the server and update state
         setLoading(true);
 
         try{
             const response = await api.get("classrooms");
-            console.log("Fetched classrooms:", response.data);
             setClassrooms(response.data?.payload || []);
         }catch(err){
             setClassrooms([]);
@@ -28,8 +31,10 @@ export const ClassroomList = () => {
     }, []);
 
     return { 
-        classrooms, 
         loading,
-        fetchClassroomsList
+        classrooms,
+        classroomDetails,
+        fetchClassroomsList,
+        setClassroomDetails
      };
 }

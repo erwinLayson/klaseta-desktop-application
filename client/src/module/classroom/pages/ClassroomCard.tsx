@@ -5,8 +5,11 @@ import {
     FiLayers,
     FiUser
 } from "react-icons/fi";
-import type { ClassroomRecord } from "../../classroom/types/classroom.types";
+import type { 
+    ClassroomRecord 
+} from "../../classroom/types/classroom.types";
 import "../styles/ClassroomCard.css";
+
 
 function displayValue(value: string | number | null | undefined) {
     if (value === null || value === undefined) return "—";
@@ -14,9 +17,16 @@ function displayValue(value: string | number | null | undefined) {
     return text === "" ? "—" : text;
 }
 
-export function ClassroomCard({ classroom }: { classroom: ClassroomRecord }) {
+export function ClassroomCard({ classroom }: { 
+    classroom: ClassroomRecord
+    onClick: (event: React.MouseEvent<HTMLElement>) => void
+}) {
+
     return (
-        <article className="classroom-card">
+        <article 
+            className="classroom-card" 
+            id={String(classroom.id)}
+        >
             <div className="classroom-card-header">
                 <span className="classroom-card-icon" aria-hidden="true">
                     <FiBookOpen />
