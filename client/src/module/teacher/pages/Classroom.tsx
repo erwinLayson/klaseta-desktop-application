@@ -79,7 +79,11 @@ export function ClassesHistoryPages() {
                             <ClassroomCard 
                                 key={classroom.id} 
                                 classroom={classroom} 
-                                onClick={() => setClassroomDetails(classroom)}
+                                onClick={() => {
+                                        console.log(classroom)
+                                        setClassroomDetails(classroom)
+                                    }
+                                }
                             />
                         ))}
                     </div>

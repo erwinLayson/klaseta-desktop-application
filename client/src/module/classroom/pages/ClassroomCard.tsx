@@ -17,7 +17,7 @@ function displayValue(value: string | number | null | undefined) {
     return text === "" ? "—" : text;
 }
 
-export function ClassroomCard({ classroom }: { 
+export function ClassroomCard({ classroom, onClick }: { 
     classroom: ClassroomRecord
     onClick: (event: React.MouseEvent<HTMLElement>) => void
 }) {
@@ -26,6 +26,7 @@ export function ClassroomCard({ classroom }: {
         <article 
             className="classroom-card" 
             id={String(classroom.id)}
+            onClick={onClick}
         >
             <div className="classroom-card-header">
                 <span className="classroom-card-icon" aria-hidden="true">
