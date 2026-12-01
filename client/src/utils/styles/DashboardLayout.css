@@ -10,6 +10,7 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
+  margin-left: 15rem;
 }
 
 .dashboard-topbar {
@@ -187,6 +188,10 @@
 }
 
 @media (max-width: 767px) {
+  .dashboard-main {
+    margin-left: 0;
+  }
+
   .dashboard-menu-button {
     display: inline-flex;
   }
