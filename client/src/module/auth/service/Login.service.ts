@@ -11,7 +11,7 @@ type LoginCredentials = {
 export function LoginService() {
     const navigate = useNavigate();
     const [loading, setLoading] = useState<boolean>(false);
-    const {setUser} = useUser();
+    const { setUser } = useUser();
 
     async function handleLoginSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -24,7 +24,7 @@ export function LoginService() {
             password: data.get("password")
         } as LoginCredentials;
 
-        for(const [key, value] of Object.entries(credential)) {
+        for (const [key, value] of Object.entries(credential)) {
             if (typeof value !== "string" || value.trim() === "") {
                 throw new Error(`Invalid ${key}`);
             }
@@ -34,7 +34,7 @@ export function LoginService() {
         try {
             const response = await api.post('auth/users/login', credential)
             setUser(response.data.payload ?? null);
-            navigate("/teacher/dashboard")
+            navigate("/dashboard")
             form.reset()
         } finally {
             setLoading(false);
