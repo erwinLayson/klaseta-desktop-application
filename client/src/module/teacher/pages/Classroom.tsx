@@ -7,6 +7,7 @@ import "../../../utils/styles/ButtonSpinner.css";
 
 import { ClassroomService, ClassroomList } from "../../classroom/service";
 import {ClassroomCard} from "../../classroom/pages/ClassroomCard"
+import { ClassroomDetails } from "../../classroom/pages/ClassroomDetails"
 
 export function ClassesHistoryPages() {
     const [isModalOpen, setIsModalOpen] = useState(false)
@@ -16,6 +17,7 @@ export function ClassesHistoryPages() {
         classrooms: classroomList,
         loading: isClassroomListLoading,
         fetchClassroomsList: ReFetchClassroomList,
+        classroomDetails,
         setClassroomDetails
     } = ClassroomList();
 
@@ -43,56 +45,71 @@ export function ClassesHistoryPages() {
                 </div>
             </div>
 
-            <div className="dashboard-card">
-                <div className="classroom-section-header">
-                    <div>
-                        <h2 className="dashboard-card-title">Classroom Records</h2>
-                        <p className="dashboard-card-muted mt-1">
-                            Your assigned classrooms and session history will appear here.
-                        </p>
+            {!classroomDetails && (
+                <div className="dashboard-card">
+                    <div className="classroom-section-header">
+                        <div>
+                            <h2 className="dashboard-card-title">Classroom Records</h2>
+                            <p className="dashboard-card-muted mt-1">
+                                Your assigned classrooms and session history will appear here.
+                            </p>
+                        </div>
+                        <div className="flex items-center gap-2.5">
+                            <button
+                                type="button"
+                                className="btn btn-primary"
+                                onClick={() => setIsModalOpen(prev => !prev)}
+                            >
+                                + Create Classroom
+                            </button>
+                        </div>
                     </div>
-                    <div className="flex items-center gap-2.5">
-                        <button
-                            type="button"
-                            className="btn btn-primary"
-                            onClick={() => setIsModalOpen(prev => !prev)}
-                        >
-                            + Create Classroom
-                        </button>
-                    </div>
-                </div>
 
-                {isClassroomListLoading ? (
-                    <div className="classroom-grid" aria-busy="true" aria-label="Loading classrooms">
-                        {[0, 1, 2].map(index => (
-                            <div key={index} className="classroom-card classroom-card--skeleton" aria-hidden="true">
-                                <div className="skeleton skeleton--header" />
-                                <div className="skeleton skeleton--line" />
-                                <div className="skeleton skeleton--line" />
-                                <div className="skeleton skeleton--line skeleton--short" />
+                    {isClassroomListLoading && (
+                        <div className="classroom-grid" aria-busy="true" aria-label="Loading classrooms">
+                            {[0, 1, 2].map(index => (
+                                <div key={index} className="classroom-card classroom-card--skeleton" aria-hidden="true">
+                                    <div className="skeleton skeleton--header" />
+                                    <div className="skeleton skeleton--line" />
+                                    <div className="skeleton skeleton--line" />
+                                    <div className="skeleton skeleton--line skeleton--short" />
+                                </div>
+                            ))}
+                        </div>
+                    )} 
+
+                    {/* Render classroom list or empty state */}
+                    {!isClassroomListLoading && (
+                        classroomList.length > 0 ? (
+                            <div className="classroom-grid">
+                                {classroomList.map(classroom => (
+                                    <ClassroomCard
+                                        key={classroom.id}
+                                        classroom={classroom}
+                                        onClick={() => setClassroomDetails(classroom)}
+                                    />
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                ) : classroomList.length > 0 ? (
-                    <div className="classroom-grid">
-                        {classroomList.map(classroom => (
-                            <ClassroomCard 
-                                key={classroom.id} 
-                                classroom={classroom} 
-                                onClick={() => setClassroomDetails(classroom)}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="classroom-empty">
-                        <span className="classroom-empty-icon" aria-hidden="true"><FiInbox /></span>
-                        <p className="classroom-empty-title">No classrooms yet</p>
-                        <p className="classroom-empty-text">
-                            Create your first classroom to see its details here.
-                        </p>
-                    </div>
-                )}
-            </div>
+                        ) : (
+                            <div className="classroom-empty">
+                                <span className="classroom-empty-icon" aria-hidden="true"><FiInbox /></span>
+                                <p className="classroom-empty-title">No classrooms yet</p>
+                                <p className="classroom-empty-text">
+                                    Create your first classroom to see its details here.
+                                </p>
+                            </div>
+                        )
+                    )}
+                </div>
+            )}
+
+            {/* Render the selected classroom details */}
+            {classroomDetails && (
+                <ClassroomDetails
+                    classroom={classroomDetails}
+                    onBack={() => setClassroomDetails(null)}
+                />
+            )}
 
             {/* Create Class modal */}
             <Modal
