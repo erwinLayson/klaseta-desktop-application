@@ -53,7 +53,17 @@ export const getStudentByLrn = async (req: Request, res: Response, next: NextFun
 export const createStudent = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
         const payload = req.body as Student;
-        const student = await studentsService.create(payload);
+
+        const finalizedStudentData = {
+            firstname: payload.firstname.toLowerCase(),
+            lastname: payload.lastname.toLowerCase(),
+            email: payload.email.toLowerCase(),
+            lrn: payload.lrn,
+            middlename: payload.middlename.toLowerCase(),
+            username: payload.firstname.split(" ")[0]?.toLowerCase()
+        } as Student;
+
+        const student = await studentsService.create(finalizedStudentData);
         res.status(201).json(student);
     } catch (error) {
         next(error);

@@ -3,7 +3,7 @@ import { api } from "../../../utils/api/fetchData";
 import type { Student } from "../types/student";
 
 export function addStudentService() {
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(false);
 
     async function handleCreateStudent(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -27,7 +27,7 @@ export function addStudentService() {
 
         setIsLoading(true);
         try {
-            const response = await api.post('/teacher/students', data);
+            const response = await api.post('/students', data);
             const responseData = response.data;
 
 

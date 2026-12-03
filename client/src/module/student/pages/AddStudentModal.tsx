@@ -59,28 +59,23 @@ export default function AddStudentModal({
         >
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div className="modal-form-field">
-                    <label className="modal-form-label" htmlFor="student-username">Username</label>
-                    <input className="modal-form-control" type="text" name="username" id="student-username" placeholder="Username" />
-                </div>
-
-                <div className="modal-form-field">
                     <label className="modal-form-label" htmlFor="student-email">Email</label>
                     <input className="modal-form-control" type="email" name="email" id="student-email" placeholder="Email address" />
                 </div>
 
                 <div className="modal-form-field">
                     <label className="modal-form-label" htmlFor="student-firstName">First Name</label>
-                    <input className="modal-form-control" type="text" name="firstName" id="student-firstName" placeholder="First name" />
+                    <input className="modal-form-control" type="text" name="firstname" id="student-firstName" placeholder="First name" />
                 </div>
 
                 <div className="modal-form-field">
                     <label className="modal-form-label" htmlFor="student-middleName">Middle Name</label>
-                    <input className="modal-form-control" type="text" name="middleName" id="student-middleName" placeholder="Middle name" />
+                    <input className="modal-form-control" type="text" name="middlename" id="student-middleName" placeholder="Middle name" />
                 </div>
 
                 <div className="modal-form-field">
                     <label className="modal-form-label" htmlFor="student-lastName">Last Name</label>
-                    <input className="modal-form-control" type="text" name="lastName" id="student-lastName" placeholder="Last name" />
+                    <input className="modal-form-control" type="text" name="lastname" id="student-lastName" placeholder="Last name" />
                 </div>
 
                 <div className="modal-form-field">
