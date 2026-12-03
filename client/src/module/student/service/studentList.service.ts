@@ -28,4 +28,4 @@ export function StudentList() {
         students,
         fetchStudent
     }
-}
+}   

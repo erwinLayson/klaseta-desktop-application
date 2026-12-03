@@ -8,6 +8,9 @@ const parseId = (value: unknown): number =>
 
 const parseStringParam = (value: unknown): string =>
     typeof value === "string" ? value : "";
+const normalizeName = (name: string) => {
+    return name.trim().split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(" ");
+}
 
 /** GET / - Responds with the list of all students. */
 export const listStudents = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -55,11 +58,11 @@ export const createStudent = async (req: Request, res: Response, next: NextFunct
         const payload = req.body as Student;
 
         const finalizedStudentData = {
-            firstname: payload.firstname.toLowerCase(),
-            lastname: payload.lastname.toLowerCase(),
+            firstname: normalizeName(payload.firstname),
+            lastname: normalizeName(payload.lastname),
             email: payload.email.toLowerCase(),
             lrn: payload.lrn,
-            middlename: payload.middlename.toLowerCase(),
+            middlename: normalizeName(payload.middlename),
             username: payload.firstname.split(" ")[0]?.toLowerCase()
         } as Student;
 

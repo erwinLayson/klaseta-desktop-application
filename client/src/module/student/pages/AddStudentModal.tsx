@@ -17,6 +17,7 @@ export default function AddStudentModal({
         isLoading: isCreatingStudent,
         handleCreateStudent
     } = addStudentService(isStudentCreated);
+
     const closeModal = () => {
         setIsModalOpen(false);
     }
@@ -57,7 +58,7 @@ export default function AddStudentModal({
         <form
             id="add-student-form"
             className="modal-form"
-            onSubmit={handleCreateStudent}
+            onSubmit={(event) => handleCreateStudent(event, closeModal)}
         >
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div className="modal-form-field">

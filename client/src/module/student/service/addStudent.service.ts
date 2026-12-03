@@ -5,7 +5,7 @@ import type { Student } from "../types/student";
 export function addStudentService(onSuccess?: () => Promise<void> | void) {
     const [isLoading, setIsLoading] = useState(false);
 
-    async function handleCreateStudent(event: React.FormEvent<HTMLFormElement>) {
+    async function handleCreateStudent(event: React.FormEvent<HTMLFormElement>, onClose?: () => void) {
         event.preventDefault();
 
         const form = event.currentTarget;
@@ -33,6 +33,7 @@ export function addStudentService(onSuccess?: () => Promise<void> | void) {
 
             form.reset();
             onSuccess?.()
+            onClose?.()
         } catch (err) {
             console.error(err)
         } finally {
