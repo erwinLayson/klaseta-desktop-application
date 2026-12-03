@@ -141,3 +141,62 @@
   font-size: 0.82rem;
   line-height: 1.5;
 }
+
+.classroom-segmented-control {
+  display: inline-flex;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.classroom-segment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.classroom-segment-btn:last-child {
+  border-right: 0;
+}
+
+.classroom-segment-btn:hover:not(.is-active) {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.classroom-segment-btn.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.classroom-segment-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+  .classroom-segmented-control {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .classroom-segment-btn {
+    padding: 0.5rem 0.5rem;
+  }
+}

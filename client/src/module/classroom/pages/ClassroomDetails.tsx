@@ -4,7 +4,6 @@ import {
     FiCalendar,
     FiEdit,
     FiHash,
-    FiInfo,
     FiLayers,
     FiUser,
     FiUserPlus
@@ -20,12 +19,21 @@ function displayValue(value: string | number | null | undefined) {
     return text === "" ? "—" : text;
 }
 
+type ClassroomTab = "class-list" | "attendance" | "gradebook";
+
+const CLASSROOM_TABS: { id: ClassroomTab; label: string }[] = [
+    { id: "class-list", label: "Class List" },
+    { id: "attendance", label: "Attendance" },
+    { id: "gradebook", label: "Gradebook" },
+];
+
 export function ClassroomDetails({ classroom, onBack }: {
     classroom: ClassroomRecord
     onBack: () => void
 }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isCreatingStudent] = useState(false);
+    const [activeTab, setActiveTab] = useState<ClassroomTab>("class-list");
 
     const closeModal = () => {
         setIsModalOpen(false);
@@ -98,14 +106,30 @@ export function ClassroomDetails({ classroom, onBack }: {
                 </button>
             </div>
 
-            <div className="classroom-details-description">
-                <span><FiInfo aria-hidden="true" /> Description</span>
-                <p>{displayValue(classroom.description)}</p>
+            <div
+                role="tablist"
+                aria-label="Classroom sections"
+                className="classroom-segmented-control"
+            >
+                {CLASSROOM_TABS.map((tab) => {
+                    const isActive = activeTab === tab.id;
+                    return (
+                        <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            className={`classroom-segment-btn${isActive ? " is-active" : ""}`}
+                            onClick={() => setActiveTab(tab.id)}
+                        >
+                            {tab.label}
+                        </button>
+                    );
+                })}
             </div>
 
-            
             {/* Add student modal */}
-            <Modal 
+            <Modal
                 isOpen={isModalOpen}
                 onClose={closeModal}
                 title="Add new student"
