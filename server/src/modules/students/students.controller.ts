@@ -13,7 +13,7 @@ const parseStringParam = (value: unknown): string =>
 export const listStudents = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
         const students = await studentsService.findAll();
-        res.status(200).json(students);
+        res.status(200).json({ payload: students });
     } catch (error) {
         next(error);
     }

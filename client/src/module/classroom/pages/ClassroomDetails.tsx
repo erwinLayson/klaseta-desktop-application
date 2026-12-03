@@ -12,6 +12,7 @@ import type { ClassroomRecord } from "../types/classroom.types";
 import "../styles/ClassroomDetails.css";
 import { useState } from "react";
 import AddStudentModal from "../../student/pages/AddStudentModal";
+import { StudentList } from "../../student/service/studentList.service";
 
 function displayValue(value: string | number | null | undefined) {
     if (value === null || value === undefined) return "—";
@@ -33,6 +34,18 @@ export function ClassroomDetails({ classroom, onBack }: {
 }) {
     const [activeTab, setActiveTab] = useState<ClassroomTab>("class-list");
     const [isAddStudentModalOpen, setIsAddStudentModalOpen] = useState(false);
+
+    // 
+
+    // *!Student List Properties
+    const {
+        students: studentList,
+        isloading: isStudentListLoading
+    } = StudentList()
+
+    if (!isStudentListLoading) {
+        console.log(studentList)
+    }
 
     return (
         <section className="classroom-details" aria-label="Selected classroom details">
@@ -123,6 +136,31 @@ export function ClassroomDetails({ classroom, onBack }: {
                 })}
             </div>
 
+            {activeTab === "class-list" && (
+                <div>
+                    {/* Reder if Loading state */}
+                    {isStudentListLoading && (
+                        <div>Loading...</div>
+                    )}
+
+                    {!isStudentListLoading && studentList.length > 0 && (
+                        <div>
+                            {studentList.map((student) => (
+                                <div key={student.id}>
+                                    {student.firstname}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+
+                    {!isStudentListLoading && studentList.length <= 0 && (
+                        <div>
+                            <span>No Student</span>
+                        </div>
+                    )}
+                </div>
+            )}
             <AddStudentModal
                 isModalOpen={isAddStudentModalOpen}
                 setIsModalOpen={setIsAddStudentModalOpen}

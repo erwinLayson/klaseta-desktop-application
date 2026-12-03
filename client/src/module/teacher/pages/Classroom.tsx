@@ -5,8 +5,12 @@ import {
 import { Modal } from "../../../components/Modal";
 import "../../../utils/styles/ButtonSpinner.css";
 
-import { ClassroomService, ClassroomList } from "../../classroom/service";
-import {ClassroomCard} from "../../classroom/pages/ClassroomCard"
+// *! Classroom Module
+import {
+    ClassroomService,
+    ClassroomList
+} from "../../classroom/service";
+import { ClassroomCard } from "../../classroom/pages/ClassroomCard"
 import { ClassroomDetails } from "../../classroom/pages/ClassroomDetails"
 
 export function ClassesHistoryPages() {
@@ -32,7 +36,6 @@ export function ClassesHistoryPages() {
         closeModal()
         ReFetchClassroomList()
     })
-
     return (
         <div className="dashboard-page">
             <div className="dashboard-page-header">
@@ -75,7 +78,7 @@ export function ClassesHistoryPages() {
                                 </div>
                             ))}
                         </div>
-                    )} 
+                    )}
 
                     {/* Render classroom list or empty state */}
                     {!isClassroomListLoading && (
