@@ -15,6 +15,8 @@ import { ClassesHistoryPages } from "./module/teacher/pages/Classroom"
 import { SettingsPages } from "./module/teacher/pages/Settings"
 import { ProtectRoute } from './utils/routes/ProtectRoute'
 
+import LandingPages from "./utils/pages/LandingPages"
+
 import { ROLES } from './module/auth/types/user.types'
 
 export default function App() {
@@ -22,9 +24,7 @@ export default function App() {
     <Router>
       <Routes>
         <Route path='/' element={
-          <div>
-            Hello Worlds
-          </div>
+          <LandingPages />
         } />
 
         <Route path='login' element={
