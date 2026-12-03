@@ -19,12 +19,29 @@ class UsersService {
      * Runs a callback against a Users model, always releasing the connection afterwards.
      * @param callback - Work to perform with the model.
      */
-    private async withModel<T>(callback: (users: Users) => Promise<T>, existingConnection?: PoolConnection): Promise<T> {
+    private async withModel<T>(callback: (users: Users) => Promise<T>): Promise<T> {
+        const connection = await this.dbPool.getConnection();
+
+        try {
+            return await callback(new Users(connection));
+        } finally {
+            connection.release();
+        }
+    }
+
+    // a helper function for data that require transaction
+    private async withTransaction<T>(callBack: (user: Users) => Promise<T>, existingConnection?: PoolConnection): Promise<T> {
         const connection = existingConnection ?? await this.dbPool.getConnection();
         const ownConn = !existingConnection;
 
         try {
-            return await callback(new Users(connection));
+            await connection.beginTransaction();
+            const result = await callBack(new Users(connection));
+            await connection.commit();
+            return result;
+        } catch (error) {
+            await connection.rollback();
+            throw error;
         } finally {
             if (ownConn)
                 connection.release();
@@ -60,10 +77,10 @@ class UsersService {
      * Creates a user with a hashed password after checking email/username uniqueness.
      * @returns The created user without its password.
      */
-    async create(user: User): Promise<PublicUser> {
+    async create(user: User, connection?: PoolConnection): Promise<PublicUser> {
         this.validateCreate(user);
 
-        return this.withModel(async (users) => {
+        return this.withTransaction(async (users) => {
             if (await users.findByEmail(user.email)) {
                 throw new HttpError(409, "A user with this email already exists");
             }
@@ -79,7 +96,7 @@ class UsersService {
                 throw new ServerError(new Error(`User ${id} was not found after insert`), "Failed to retrieve the created user");
             }
             return created;
-        });
+        }, connection);
     }
 
     /** Lists all users without password fields. */

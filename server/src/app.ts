@@ -28,6 +28,7 @@ import teacherRoutes from "./modules/teachers/teachers.routes.js";
 import studentRoutes from "./modules/students/students.routes.js";
 import classroomRoutes from "./modules/classroom/classrooms.routes.js";
 import subjectRoutes from "./modules/subject/subjects.routes.js";
+import classStudentRoutes from "./modules/class_student/class_student.routes.js";
 
 // Routes
 app.use("/api/auth/users", authRoutes);
@@ -36,6 +37,7 @@ app.use("/api/teachers", teacherRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/classrooms", classroomRoutes);
 app.use("/api/subjects", subjectRoutes);
+app.use("/api/class-students", classStudentRoutes);
 
 app.use(errorMiddleware);
 

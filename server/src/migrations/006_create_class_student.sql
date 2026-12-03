@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS class_student (
     school_year VARCHAR(50),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    UNIQUE KEY uq_class_student (student_id, class_id),
+    UNIQUE KEY uq_class_student (student_id, class_id, school_year),
 
     CONSTRAINT fk_class_student_student_id
     FOREIGN KEY (student_id) REFERENCES students (id)

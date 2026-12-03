@@ -99,7 +99,7 @@ class StudentsService {
     async create(student: Student): Promise<PublicStudent> {
         this.validateCreate(student);
 
-        return this.withTransaction(async (students) => {
+        return this.withTransaction(async (students, connection) => {
             if (await UserService.findByEmail(student.email)) {
                 throw new HttpError(409, "A user with this email already exists");
             }
@@ -114,7 +114,7 @@ class StudentsService {
                 username: student.username,
                 password: studentPassword,
                 role: userRoles.STUDENT,
-            });
+            }, connection);
 
             const id = await students.createStudent({ ...student, userId });
             const created = await students.findById(id);
