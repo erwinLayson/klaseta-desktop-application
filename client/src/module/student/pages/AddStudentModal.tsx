@@ -3,18 +3,20 @@ import { addStudentService } from "../service/addStudent.service";
 
 interface AddStudentModal {
     isModalOpen: boolean,
-    setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>
+    setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>,
+    isStudentCreated?: () => Promise<void> | void
 }
 
 export default function AddStudentModal({
     setIsModalOpen,
-    isModalOpen
+    isModalOpen,
+    isStudentCreated
 }: AddStudentModal) {
+    // Student Modules
     const {
         isLoading: isCreatingStudent,
         handleCreateStudent
-    } = addStudentService();
-
+    } = addStudentService(isStudentCreated);
     const closeModal = () => {
         setIsModalOpen(false);
     }

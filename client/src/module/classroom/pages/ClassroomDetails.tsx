@@ -41,7 +41,8 @@ export function ClassroomDetails({ classroom, onBack }: {
     // *!Student List Properties
     const {
         students: studentList,
-        isloading: isStudentListLoading
+        isloading: isStudentListLoading,
+        fetchStudent: RefetchStudentList
     } = StudentList()
 
     return (
@@ -140,6 +141,7 @@ export function ClassroomDetails({ classroom, onBack }: {
                 />
             )}
             <AddStudentModal
+                isStudentCreated={RefetchStudentList}
                 isModalOpen={isAddStudentModalOpen}
                 setIsModalOpen={setIsAddStudentModalOpen}
             />

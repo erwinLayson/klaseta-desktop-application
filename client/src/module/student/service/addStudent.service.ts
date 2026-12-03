@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api } from "../../../utils/api/fetchData";
 import type { Student } from "../types/student";
 
-export function addStudentService() {
+export function addStudentService(onSuccess?: () => Promise<void> | void) {
     const [isLoading, setIsLoading] = useState(false);
 
     async function handleCreateStudent(event: React.FormEvent<HTMLFormElement>) {
@@ -29,10 +29,10 @@ export function addStudentService() {
         try {
             const response = await api.post('/students', data);
             const responseData = response.data;
-
-
             console.log("Response: ", responseData);
+
             form.reset();
+            onSuccess?.()
         } catch (err) {
             console.error(err)
         } finally {
