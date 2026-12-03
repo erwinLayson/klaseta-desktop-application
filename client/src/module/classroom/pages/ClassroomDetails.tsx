@@ -12,6 +12,7 @@ import type { ClassroomRecord } from "../types/classroom.types";
 import "../styles/ClassroomDetails.css";
 import { useState } from "react";
 import AddStudentModal from "../../student/pages/AddStudentModal";
+import { StudentListTable } from "../../student/pages/StudentListTable";
 import { StudentList } from "../../student/service/studentList.service";
 
 function displayValue(value: string | number | null | undefined) {
@@ -42,10 +43,6 @@ export function ClassroomDetails({ classroom, onBack }: {
         students: studentList,
         isloading: isStudentListLoading
     } = StudentList()
-
-    if (!isStudentListLoading) {
-        console.log(studentList)
-    }
 
     return (
         <section className="classroom-details" aria-label="Selected classroom details">
@@ -137,29 +134,10 @@ export function ClassroomDetails({ classroom, onBack }: {
             </div>
 
             {activeTab === "class-list" && (
-                <div>
-                    {/* Reder if Loading state */}
-                    {isStudentListLoading && (
-                        <div>Loading...</div>
-                    )}
-
-                    {!isStudentListLoading && studentList.length > 0 && (
-                        <div>
-                            {studentList.map((student) => (
-                                <div key={student.id}>
-                                    {student.firstname}
-                                </div>
-                            ))}
-                        </div>
-                    )}
-
-
-                    {!isStudentListLoading && studentList.length <= 0 && (
-                        <div>
-                            <span>No Student</span>
-                        </div>
-                    )}
-                </div>
+                <StudentListTable
+                    students={studentList}
+                    isLoading={isStudentListLoading}
+                />
             )}
             <AddStudentModal
                 isModalOpen={isAddStudentModalOpen}

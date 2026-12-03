@@ -11,7 +11,6 @@ export function StudentList() {
         try {
             const response = await api.get('students');
             const data = response.data?.payload || null;
-            console.log(data)
             setStudents(data)
         } catch (err) {
             console.error(err)
