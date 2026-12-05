@@ -6,8 +6,6 @@ const router: Router = Router();
 
 /** GET / - Lists all class-student enrollments. */
 router.get("/", classStudentController.listClassStudents);
-/** POST / - Enrolls a student into a classroom. */
-router.post("/", classStudentController.createClassStudent);
 /** GET /class/:classId - Lists all enrollments for a classroom. */
 router.get("/class/:classId", classStudentController.getClassStudentsByClassId);
 /** GET /student/:studentId - Lists all enrollments for a student. */

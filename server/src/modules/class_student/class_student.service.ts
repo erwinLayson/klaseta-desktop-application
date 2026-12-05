@@ -1,4 +1,4 @@
-import type { Pool } from "mysql2/promise";
+import type { Pool, PoolConnection } from "mysql2/promise";
 import { pool } from "../../database/database.conn.js";
 import HttpError from "../../utils/http-error.js";
 import RequestError from "../../utils/request-error.js";
@@ -37,6 +37,32 @@ class ClassStudentService {
             );
         } finally {
             connection.release();
+        }
+    }
+
+    private async withTransaction<T>(callback: (class_student: ClassStudents) => Promise<T>, existingConnection?: PoolConnection): Promise<T> {
+        const connection = existingConnection ?? await this.dbPool.getConnection();
+        const ownConnection = !existingConnection;
+
+        try {
+            if (ownConnection) {
+                await connection.beginTransaction();
+            }
+            const result = await callback(new ClassStudents(connection))
+            if (ownConnection) {
+                await connection.commit();
+            }
+            return result
+        } catch (err) {
+            if (ownConnection) {
+                await connection.rollback()
+            }
+
+            throw err
+        } finally {
+            if (ownConnection) {
+                connection.release();
+            }
         }
     }
 
@@ -82,19 +108,10 @@ class ClassStudentService {
      * Enrolls a student in a classroom after verifying both exist and no duplicate exists.
      * @returns The created enrollment record.
      */
-    async create(enrollment: ClassStudent): Promise<PublicClassStudent> {
+    async create(enrollment: ClassStudent, connection?: PoolConnection): Promise<PublicClassStudent> {
         this.validateCreate(enrollment);
 
-        return this.withModels(async (classStudents, students, classrooms) => {
-            if (!(await students.findById(enrollment.studentId))) {
-                throw new HttpError(404, "Student not found");
-            }
-            if (!(await classrooms.findById(enrollment.classId))) {
-                throw new HttpError(404, "Classroom not found");
-            }
-            if (await classStudents.findByStudentAndClass(enrollment.studentId, enrollment.classId)) {
-                throw new HttpError(409, "Student is already enrolled in this classroom");
-            }
+        return this.withTransaction(async (classStudents) => {
 
             const id = await classStudents.createClassStudent(enrollment);
             const created = await classStudents.findById(id);
@@ -105,7 +122,7 @@ class ClassStudentService {
                 );
             }
             return created;
-        });
+        }, connection);
     }
 
     /** Lists all class-student enrollments. */
